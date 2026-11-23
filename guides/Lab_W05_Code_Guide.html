@@ -458,7 +458,7 @@ table.t td.marg,table.t th.marg{color:var(--muted)}
 <!-- ================= SETUP ================= -->
 <section class="view cell" data-view="setup" hidden>
  <div class="cellhead"><span class="cellno">Setup cell</span><h1>خلية الإعداد: المكتبات <bdi>(libraries)</bdi> والبيانات</h1>
- <p class="goal"><b>الهدف:</b> نحمّل المكتبات، ومعها ثلاثة مصنِّفات <bdi>(classifiers)</bdi> جديدة من scikit-learn، ودالة التحقق <code>check</code>، وجدول البطاريق. شغّلها أولًا في كل مرة تفتح الدفتر.</p></div>
+ <p class="goal"><b>الهدف:</b> قبل أن نبدأ نحتاج أدواتنا وبياناتنا. نحمّل المكتبات، ومعها ثلاثة مصنِّفات <bdi>(classifiers)</bdi> جديدة من scikit-learn، ودالة التحقق <code>check</code>، وجدول البطاريق. شغّل هذه الخلية أولًا في كل مرة تفتح فيها الدفتر.</p></div>
  <div class="intro">
   <p class="lead">افتح دفتر <code>Lab_W05.ipynb</code> في Colab، وافتح هذه الصفحة بجانبه. الصفحة تعرض خلية واحدة في كل مرة، بترتيب الدفتر. <b>انقر أي اسم مُسطَّر في الكود</b>، فيفتح شرحه تحت سطره، ومعه لوحة حيّة ترى فيها أثره.</p>
   <p class="lead">الاسم الذي شُرح في أسبوع سابق تجد له هنا بطاقة قصيرة «مراجعة»، ورابطًا إلى شرحه الكامل في دليل ذلك الأسبوع.</p>
@@ -479,13 +479,13 @@ table.t td.marg,table.t th.marg{color:var(--muted)}
  <details class="blk" data-step="1"><summary>1 · المكتبات: ماذا نأخذ من كل واحدة <span class="sub">(انقر لتفتح)</span></summary>
  <div class="libs">
   <div class="lib"><h3><span class="b np">NumPy</span> <span class="b rev">مراجعة</span></h3>
-   <p class="why">المصفوفات <bdi>(arrays)</bdi> والحساب. الجديد هذا الأسبوع: <code>np.cov</code> لمصفوفة التغاير <bdi>(covariance matrix)</bdi>، و<code>np.prod</code> للضرب، و<code>np.log</code>، و<code>np.meshgrid</code> لشبكة نقاط.</p></div>
+   <p class="why">جداول الأرقام <bdi>(arrays)</bdi> والحساب بها. الجديد هذا الأسبوع: <code>np.cov</code> لحساب مصفوفة التغاير <bdi>(covariance matrix)</bdi>، و<code>np.prod</code> لضرب الأرقام كلها، و<code>np.log</code> للوغاريتم، و<code>np.meshgrid</code> لصنع شبكة نقاط.</p></div>
   <div class="lib"><h3><span class="b pd">pandas</span> <span class="b rev">مراجعة</span></h3>
-   <p class="why">الجداول. الجديد: اختيار الصفوف بشرط بين قوسين <code>peng[شرط]</code>، والعمود بعد نقطة <code>.flipper_length_mm</code>.</p></div>
+   <p class="why">الجداول. الجديد: نختار صفوفًا بشرط نكتبه بين قوسين <code>peng[شرط]</code>، ونأخذ عمودًا باسمه بعد نقطة <code>.flipper_length_mm</code>.</p></div>
   <div class="lib"><h3><span class="b plt">Matplotlib</span> <span class="b rev">مراجعة</span></h3>
    <p class="why">الرسم. الجديد: <code>plt.scatter</code> لمخطط الانتشار <bdi>(scatter plot)</bdi>، و<code>plt.subplots</code> لثلاثة رسوم جنبًا إلى جنب، و<code>contourf</code> لتلوين مناطق القرار <bdi>(decision regions)</bdi>.</p></div>
   <div class="lib"><h3><span class="b sp">SciPy</span> <span class="b rev">مراجعة</span></h3>
-   <p class="why"><code>norm</code> كما في الأسبوعين 3 و4. الجديد: <code>norm.logpdf</code>، لوغاريتم الكثافة <bdi>(log-density)</bdi> مباشرة.</p></div>
+   <p class="why"><code>norm</code> كما في الأسبوعين 3 و4. الجديد: <code>norm.logpdf</code>، يعطي لوغاريتم الكثافة <bdi>(log-density)</bdi> مباشرة.</p></div>
   <div class="lib"><h3><span class="b sk">scikit-learn</span> <span class="b new">NEW</span></h3>
    <p class="why">ثلاثة نماذج جاهزة: LDA وQDA وnaive Bayes. كلها تعمل بالطريقة نفسها: <code>fit</code> على بيانات التدريب <bdi>(training data)</bdi>، ثم <code>predict</code> على بيانات الاختبار <bdi>(test data)</bdi>.</p></div>
  </div></details>
@@ -541,16 +541,16 @@ print("Ready.", [[len|len(peng)]], "penguins")      # Ready. 342 penguins</pre><
   <div class="dsgrid">
    <div class="dscard" id="ds-mle"><b>الأرجحية العظمى <bdi>(maximum likelihood)</bdi></b>
     <span class="mono" style="color:var(--muted)">argmax of Σ ln p(xₖ)</span>
-    <p>نجرّب قيمًا للمتوسط ونأخذ التي تجعل البيانات أكثر احتمالًا. الفائز هو المتوسط نفسه. في 1.1.</p></div>
+    <p>كيف نختار المتوسط الأنسب للبيانات؟ نجرّب قيمًا كثيرة، ونأخذ القيمة التي تجعل البيانات أكثر احتمالًا. فنجد أنها متوسط البيانات نفسه. في 1.1.</p></div>
    <div class="dscard" id="ds-cov"><b>مصفوفة التغاير <bdi>(covariance matrix)</bdi></b>
     <span class="mono" style="color:var(--muted)">np.cov(G.T, bias=True)</span>
-    <p>التباينان على القطر، والتغاير خارجه. منها الارتباط ρ والميل. في 0.1 و1.2.</p></div>
+    <p>كيف نصف شكل السحابة؟ انتشار كل ميزة على القطر، والتغاير بين الميزتين خارجه. ومنها نحسب الارتباط الذي يقيس الميل. في 1.2 والمهمة 0.2.</p></div>
    <div class="dscard" id="ds-thr"><b>صيغة العتبة <bdi>(threshold)</bdi></b>
     <span class="mono" style="color:var(--muted)">x* = 5.365</span>
-    <p>الحد بين صنفين بانتشار واحد، في سطر واحد بدل البحث. في 1.3.</p></div>
+    <p>أين الحد بين صنفين لهما الانتشار نفسه؟ نحسبه بصيغة في سطر واحد بدل البحث. في 1.3.</p></div>
    <div class="dscard" id="ds-clf"><b>ثلاثة مصنِّفات <bdi>(classifiers)</bdi></b>
     <span class="mono" style="color:var(--muted)">fit → predict</span>
-    <p>LDA وQDA وnaive Bayes على مناقير البطاريق، وحدود كل واحد. في 1.4.</p></div>
+    <p>نجرّب LDA وQDA وnaive Bayes على مناقير البطاريق، ونرى حدود كل واحد. في 1.4.</p></div>
   </div>
  </section>
  <nav class="pn" aria-label="التنقل بين الخلايا"></nav>
@@ -559,7 +559,7 @@ print("Ready.", [[len|len(peng)]], "penguins")      # Ready. 342 penguins</pre><
 <!-- ================= 0.1 ================= -->
 <section class="view cell" data-view="c01" hidden>
  <div class="cellhead"><span class="cellno">Cell 0.1</span><h1>متوسط لكل عمود: متجه المتوسطات <bdi>(mean vector)</bdi></h1>
- <p class="goal"><b>الهدف:</b> ثلاث نقاط، لكل نقطة ميزتان <bdi>(features)</bdi>. نريد مركز السحابة: متوسطًا لكل ميزة وحدها. هذا متجه المتوسطات μ في §5.2.</p></div>
+ <p class="goal"><b>الهدف:</b> كيف نحسب مركز السحابة؟ لدينا ثلاث نقاط تشكّل سحابة، كل نقطة لها ميزتان <bdi>(features)</bdi>. نحسب متوسط كل ميزة للنقاط الثلاث، فنحصل على متوسطين. هذان المتوسطان يشكّلان متجه المتوسطات <bdi>(mean vector)</bdi>.</p></div>
  <div class="steps" role="group" aria-label="ترتيب القراءة"></div>
  <details class="blk fbox" data-step="1"><summary>1 · الصيغة في النظري ومقابلها في الكود <span class="sub">(Notes §5.2)</span></summary>
  <div class="formula"><div class="side2"><span class="lab">في النظري</span><span class="math">μ̂ = (1/n) Σ xₖ  (one average per feature)</span></div>
@@ -568,7 +568,7 @@ print("Ready.", [[len|len(peng)]], "penguins")      # Ready. 342 penguins</pre><
  <pre class="code" data-cell="c01">X = [[arr|np.array([[1, 2], [2, 4], [3, 3]])]]
 print("mean vector:", [[meanax|X.mean(axis=0)]])        # [2. 3.]</pre></section>
  <div class="rest" data-cell="c01">
-  <div class="panel" id="p-c01"><span class="ptitle">أي اتجاه نطويه؟ جرّب axis</span>
+  <div class="panel" id="p-c01"><span class="ptitle">متوسط الأعمدة أم الصفوف؟ جرّب axis</span>
    <div class="ctrls"><div class="ctrl" id="c01-ax"><label>X.mean(</label><span class="seg" id="c01seg"><button type="button" aria-pressed="true" data-v="0">axis=0</button><button type="button" aria-pressed="false" data-v="1">axis=1</button><button type="button" aria-pressed="false" data-v="n">(none)</button></span><label>)</label></div></div>
    <div id="c01-pic"></div>
    <div class="out" id="c01-out"></div>
@@ -587,7 +587,7 @@ print("mean vector:", [[meanax|X.mean(axis=0)]])        # [2. 3.]</pre></section
 <!-- ================= 1.1 ================= -->
 <section class="view cell" data-view="c11" hidden>
  <div class="cellhead"><span class="cellno">Cell 1.1</span><h1>الأرجحية العظمى <bdi>(maximum likelihood)</bdi> بميزة واحدة</h1>
- <p class="goal"><b>الهدف:</b> نجرّب 301 تخمين لمتوسط زعانف Gentoo. لكل تخمين نجمع لوغاريتمات الكثافات: الأرجحية اللوغاريتمية <bdi>(log-likelihood)</bdi>. ونرى أن الفائز هو متوسط البيانات نفسه.</p></div>
+ <p class="goal"><b>الهدف:</b> كيف نجد أنسب متوسط لزعانف Gentoo؟ نجرّب 301 تخمين للمتوسط. لكل تخمين نحسب رقمًا يقول كم يناسب البيانات، اسمه الأرجحية اللوغاريتمية <bdi>(log-likelihood)</bdi>. ثم نأخذ التخمين صاحب أكبر رقم، فنجد أنه متوسط البيانات نفسه.</p></div>
  <div class="steps" role="group" aria-label="ترتيب القراءة"></div>
  <details class="blk fbox" data-step="1"><summary>1 · الصيغة في النظري ومقابلها في الكود <span class="sub">(Notes §5.1، المثال 5.1)</span></summary>
  <div class="formula"><div class="side2"><span class="lab">في النظري</span><span class="math">ln L(μ) = Σ ln p(xₖ | μ, σ)<br>μ̂ = argmax ln L(μ) = (1/n) Σ xₖ</span></div>
@@ -628,7 +628,7 @@ print("product of the densities:", [[prod|np.prod(norm.pdf(x, x.mean(), sd))]]) 
 <!-- ================= 1.2 ================= -->
 <section class="view cell" data-view="c12" hidden>
  <div class="cellhead"><span class="cellno">Cell 1.2</span><h1>ميزتان: متجه المتوسطات والتغاير <bdi>(covariance)</bdi> والارتباط <bdi>(correlation)</bdi></h1>
- <p class="goal"><b>الهدف:</b> زعنفة Gentoo وكتلته معًا. نحسب مركز السحابة، ومصفوفة التغاير Σ، ثم الارتباط ρ الذي يقيس الميل. ونرسم السحابة.</p></div>
+ <p class="goal"><b>الهدف:</b> كيف نصف سحابة لها ميزتان؟ نأخذ زعنفة Gentoo وكتلته معًا. نحسب مركز السحابة، ثم مصفوفة التغاير التي تصف انتشارها، ثم الارتباط الذي يقيس ميلها. وأخيرًا نرسم السحابة لنراها.</p></div>
  <div class="steps" role="group" aria-label="ترتيب القراءة"></div>
  <details class="blk fbox" data-step="1"><summary>1 · الصيغة في النظري ومقابلها في الكود <span class="sub">(Notes §5.2، المثال 5.2)</span></summary>
  <div class="formula"><div class="side2"><span class="lab">في النظري</span><span class="math">σ₁₂ = (1/n) Σ (x₁ − μ₁)(x₂ − μ₂)<br>ρ = σ₁₂ / (σ₁ σ₂)</span></div>
@@ -664,7 +664,7 @@ print("mean vector:", [[rround|mu.round(1)]]); print("covariance matrix:\n", S.r
 <!-- ================= 1.3 ================= -->
 <section class="view cell" data-view="c13" hidden>
  <div class="cellhead"><span class="cellno">Cell 1.3</span><h1>صيغة العتبة <bdi>(threshold formula)</bdi> مقابل البحث</h1>
- <p class="goal"><b>الهدف:</b> صنفان بانتشار واحد σ. نحسب العتبة بالصيغة في سطر، ثم بالبحث على المحور كما في الأسبوع 4، ونرى أنهما يتفقان. ثم نضاعف σ ونرى الاحتمال القبلي <bdi>(prior)</bdi> يدفع العتبة أبعد.</p></div>
+ <p class="goal"><b>الهدف:</b> أين الحد بين صنفين لهما الانتشار نفسه؟ نحسبه أولًا بالصيغة في سطر واحد، ثم بالبحث على المحور كما في الأسبوع 4، فنرى أنهما يتفقان. ثم نضاعف الانتشار، فنرى أن الاحتمال القبلي <bdi>(prior)</bdi> يدفع العتبة أبعد.</p></div>
  <div class="steps" role="group" aria-label="ترتيب القراءة"></div>
  <details class="blk fbox" data-step="1"><summary>1 · الصيغة في النظري ومقابلها في الكود <span class="sub">(Notes §5.4، المثال 5.4)</span></summary>
  <div class="formula"><div class="side2"><span class="lab">في النظري</span><span class="math">x* = (μ₁ + μ₂)/2 + σ²/(μ₁ − μ₂) · ln(P(ω₂)/P(ω₁))</span></div>
@@ -703,7 +703,7 @@ print("spread 2:", round(threshold(7, 4, 2, 0.6), 3), " (the prior moves it furt
 <!-- ================= 1.4 ================= -->
 <section class="view cell" data-view="c14" hidden>
  <div class="cellhead"><span class="cellno">Cell 1.4</span><h1>LDA وQDA وnaive Bayes على مناقير البطاريق</h1>
- <p class="goal"><b>الهدف:</b> نقسم البطاريق إلى تدريب واختبار، وندرّب النماذج الثلاثة، ونعدّ إجاباتها الصحيحة. ثم نصنّف كل نقطة في شبكة لنرى مناطق القرار <bdi>(decision regions)</bdi>: مستقيمة في LDA، ومنحنية في QDA.</p></div>
+ <p class="goal"><b>الهدف:</b> أي النماذج الثلاثة يميّز أنواع البطاريق من مناقيرها؟ نقسم البطاريق إلى تدريب واختبار، وندرّب النماذج الثلاثة، ونعدّ إجاباتها الصحيحة. ثم نصنّف كل نقطة في شبكة تغطي الرسم، فنرى مناطق القرار <bdi>(decision regions)</bdi>: حدودها مستقيمة في LDA، ومنحنية في QDA.</p></div>
  <div class="steps" role="group" aria-label="ترتيب القراءة"></div>
  <details class="blk fbox" data-step="1"><summary>1 · الصيغة في النظري ومقابلها في الكود <span class="sub">(Notes §5.5 إلى §5.7)</span></summary>
  <div class="formula"><div class="side2"><span class="lab">في النظري</span><span class="math">LDA: one shared Σ → straight boundaries<br>QDA: one Σᵢ per class → curved<br>naive Bayes: no tilt, one curve per feature</span></div>
@@ -747,27 +747,27 @@ ax[0].set_ylabel("bill depth (mm)"); ax[0].legend(); plt.show()</pre></section>
 <!-- ================= TASKS ================= -->
 <section class="view" data-view="tasks" hidden>
  <div class="cellhead"><span class="cellno">Part 0.2 · Part 2</span><h1>مهامك</h1>
- <p class="lead">هنا لا نعطيك الحل. لكل مهمة: ماذا تحسب، وأي الأسماء في هذه الصفحة تحتاجها، وتلميح. انقر اسمًا ليفتح شرحه في خليته. شغّل خلية التحقق تحت كل مهمة: ✅ يعني أن إجابتك قريبة من الصحيحة بما يكفي. اللوحات الحيّة تعرض Gentoo وحده، ولا تعرض قيم المهام عمدًا.</p></div>
+ <p class="lead">هنا لا نعطيك الحل. لكل مهمة نقول لك ماذا تحسب، وأي الأسماء في هذه الصفحة تساعدك، ونعطيك تلميحًا. انقر اسمًا ليفتح شرحه في خليته. وبعد كل مهمة شغّل خلية التحقق: ✅ تعني أن إجابتك قريبة بما يكفي من الإجابة الصحيحة. اللوحات الحيّة تعرض Gentoo وحده، ولا تعرض أرقام المهام عمدًا.</p></div>
  <div class="task"><h3>Task 0.2 · مصفوفة التغاير <bdi>(covariance matrix)</bdi> للنقاط الثلاث</h3>
   <p>احسب مصفوفة التغاير لـ <code>X</code> من الخلية 0.1، واحفظها في <code>S</code>.</p>
   <div class="tools"><a class="b np" href="#c12--cov">np.cov</a><a class="b np" href="#c12--tr">.T</a></div>
-  <p class="note">تلميح: <code>np.cov</code> تريد ميزة في كل صف، وتقسم على n−1 إلا إذا طلبت غير ذلك. قارن رقمًا واحدًا باليد: تباين العمود الأول (1، 2، 3) بالقسمة على 3.</p></div>
+  <p class="note">تلميح: <code>np.cov</code> تريد كل ميزة في صف، وتقسم على n−1 إلا إذا طلبت غير ذلك. تحقق من رقم واحد باليد: تباين العمود الأول (1، 2، 3) بالقسمة على 3.</p></div>
  <div class="task"><h3>Task 2.1 · تقديرات الأرجحية العظمى <bdi>(maximum-likelihood estimates)</bdi></h3>
   <p>أكمل <code>fit_normal(x)</code> لتعيد المتوسط والتباين <bdi>(variance)</bdi> بالقسمة على n. ثم تُطبَّق على زعانف Adelie.</p>
   <div class="tools"><a class="b np" href="#c11--npstd">x.std()</a><a class="b np" href="#tasks--t21">np.var</a><a class="b py" href="#tasks--t21">return a, b</a></div>
-  <p class="note" id="t21">تلميح: التباين هو متوسط مربعات البعد عن المتوسط: <code>np.mean((x - mu) ** 2)</code>، أو <code>np.var(x)</code> وهو يقسم على n مثل <code>x.std()</code>. لا تكتب <code>.var()</code> على عمود pandas: يقسم على n−1. الدالة تعيد قيمتين بفاصلة.</p></div>
+  <p class="note" id="t21">تلميح: التباين هو متوسط مربعات البعد عن المتوسط: <code>np.mean((x - mu) ** 2)</code>. ويمكنك أيضًا <code>np.var(x)</code>، فهو يقسم على n مثل <code>x.std()</code>. لا تكتب <code>.var()</code> على عمود pandas، لأنه يقسم على n−1. والدالة تعيد قيمتين بينهما فاصلة.</p></div>
  <div class="task"><h3>Task 2.2 · تغاير باليد <bdi>(covariance by hand)</bdi></h3>
-  <p>لـ Chinstrap: احسب الانحرافات <code>dev</code>، ثم التغاير <code>cov12</code> بين طول المنقار وعمقه بلا <code>np.cov</code>، ثم الارتباط <code>rho</code>.</p>
+  <p>لبطاريق Chinstrap: احسب بُعد كل بطريق عن المركز <code>dev</code>، ثم التغاير <code>cov12</code> بين طول المنقار وعمقه دون <code>np.cov</code>، ثم الارتباط <code>rho</code>.</p>
   <div class="tools"><a class="b np" href="#c01--meanax">mean(axis=0)</a><a class="b np" href="#c12--idx2">dev[:, 0]</a><a class="b np" href="#c12--sqrt">np.sqrt</a></div>
-  <p class="note">تلميح: <code>C - C.mean(axis=0)</code> يطرح المتوسط من كل صف مرة واحدة. ثم اضرب العمودين عنصرًا بعنصر، وخذ المتوسط. للارتباط تحتاج الانحرافين المعياريين بالقسمة على n أيضًا. قارن بالمثال 5.2 في الـ Notes: الخطوات نفسها على خمسة Gentoo.</p></div>
+  <p class="note">تلميح: <code>C - C.mean(axis=0)</code> يطرح المركز من كل صف مرة واحدة. ثم اضرب العمودين رقمًا برقم، وخذ متوسط الناتج. وللارتباط تحتاج الانحرافين المعياريين، بالقسمة على n أيضًا. المثال 5.2 في الـ Notes فيه الخطوات نفسها على خمسة Gentoo.</p></div>
  <div class="task"><h3>Task 2.3 · المسافة بلا ميل ومع الميل <bdi>(tilt)</bdi></h3>
-  <p>للبطريق الجديد (44, 17) ولكل نوع: <code>r2_no_tilt[sp]</code> = z₁² + z₂²، و<code>r2_tilt[sp]</code> = <code>d @ np.linalg.inv(S) @ d</code>.</p>
+  <p>للبطريق الجديد (44, 17)، ولكل نوع، احسب مسافتين: بلا ميل <code>r2_no_tilt[sp]</code> = z₁² + z₂²، ومع الميل <code>r2_tilt[sp]</code> = <code>d @ np.linalg.inv(S) @ d</code>.</p>
   <div class="tools"><a class="b np" href="#c01--meanax">mean(axis=0)</a><a class="b np" href="#c12--cov">np.cov(…, bias=True)</a><a class="b np" href="#tasks--t23">np.linalg.inv, @</a></div>
-  <p class="note" id="t23">تلميح: <code>d = new - A.mean(axis=0)</code>. للتي بلا ميل: <code>z = d / A.std(axis=0)</code> ثم <code>(z ** 2).sum()</code>. <code>np.linalg.inv(S)</code> هي معكوس المصفوفة <bdi>(inverse)</bdi> Σ⁻¹، و<code>@</code> ضرب المصفوفات <bdi>(matrix product)</bdi> من الأسبوع 4. القاموس يُملأ هكذا: <code>r2_tilt[sp] = …</code>.</p></div>
+  <p class="note" id="t23">تلميح: بُعد البطريق عن المركز <code>d = new - A.mean(axis=0)</code>. للمسافة بلا ميل: <code>z = d / A.std(axis=0)</code>، ثم <code>(z ** 2).sum()</code>. و<code>np.linalg.inv(S)</code> هي معكوس المصفوفة <bdi>(inverse)</bdi>، و<code>@</code> ضرب المصفوفات <bdi>(matrix product)</bdi> من الأسبوع 4. ويُملأ القاموس هكذا: <code>r2_tilt[sp] = …</code>.</p></div>
  <div class="task"><h3>Task 2.4 · naive Bayes باليد</h3>
-  <p>لكل نوع: الاحتمال القبلي × p(44 | ω) × p(17 | ω)، بمنحنى طبيعي لكل ميزة. ثم حوّل الدرجات الثلاث إلى احتمالات بعدية <bdi>(posteriors)</bdi> في قاموس <code>post_nb</code>.</p>
+  <p>لكل نوع احسب الدرجة: الاحتمال القبلي × p(44 | ω) × p(17 | ω)، بمنحنى طبيعي لكل ميزة وحدها. ثم حوّل الدرجات الثلاث إلى احتمالات بعدية <bdi>(posteriors)</bdi> في قاموس <code>post_nb</code>.</p>
   <div class="tools"><a class="b sp" href="#c11--logpdf">norm.pdf / norm.logpdf</a><a class="b np" href="#c11--npstd">std (n)</a><a class="b py" href="#tasks--t24">dict comprehension</a></div>
-  <p class="note" id="t24">تلميح: الاحتمال القبلي <code>len(A) / len(peng)</code>: نسبة النوع في كل البطاريق الـ 342، لا في التدريب. ثم اقسم كل درجة على مجموع الدرجات الثلاث، كما في الأسبوع 4. يمكنك كتابة القاموس في سطر: <code>{sp: s / total for sp, s in scores.items()}</code>.</p></div>
+  <p class="note" id="t24">تلميح: الاحتمال القبلي هو نسبة النوع في كل البطاريق الـ 342، لا في التدريب: <code>len(A) / len(peng)</code>. ثم اقسم كل درجة على مجموع الدرجات الثلاث، كما في الأسبوع 4. ويمكنك كتابة القاموس في سطر واحد: <code>{sp: s / total for sp, s in scores.items()}</code>.</p></div>
  <div class="task"><h3>Reflect · بأي جواب تثق؟</h3>
   <p>اكتب جملتين أو ثلاثًا: naive Bayes يقول Adelie، والمسافة مع الميل تقول Chinstrap. أي الجوابين تثق به لهذا البطريق، ولماذا؟ انظر إلى ارتباط Chinstrap في المهمة 2.2، وإلى <a href="#c12--idx2">ρ في 1.2</a>.</p></div>
  <nav class="pn" aria-label="التنقل بين الأقسام"></nav>
@@ -778,15 +778,15 @@ ax[0].set_ylabel("bill depth (mm)"); ax[0].legend(); plt.show()</pre></section>
  <div class="cellhead"><span class="cellno">Traps</span><h1>الفخاخ: أخطاء لا تعطي رسالة خطأ <bdi>(error message)</bdi></h1>
  <p class="lead">أغلب هذه الأخطاء تجعل الكود يعمل، لكن بأرقام خاطئة. لهذا هي خطيرة. انقر الاسم في كل بطاقة لترى شرحه في خليته.</p></div>
  <div class="traps">
-  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>np.cov</code> بلا <code>.T</code></h3><p><code>np.cov</code> تريد ميزة في كل صف. بلا <code>.T</code> تعطي مصفوفة <span id="trcovs"></span>: تغاير كل بطريقين، لا كل ميزتين.</p><div class="tools"><a class="b np" href="#c12--cov">np.cov</a><a class="b np" href="#c12--tr">.T</a></div></div>
-  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>np.cov</code> تقسم على n−1</h3><p>بلا <code>bias=True</code> تقسم على n−1، والـ Notes والأرجحية العظمى على n. تباين زعانف Gentoo: <span id="trbias"></span>.</p><div class="tools"><a class="b np" href="#c12--cov">bias=True</a></div></div>
-  <div class="trapcard"><h3><span class="b pd">pandas</span> <code>.std()</code> و<code>.var()</code> على عمود</h3><p>على عمود pandas يقسمان على n−1، وعلى مصفوفة NumPy على n. الأمر نفسه، ورقمان: <span id="trstd"></span>.</p><div class="tools"><a class="b np" href="#c11--npstd">x.std()</a><a class="b pd" href="#c11--dotcol">.values</a></div></div>
-  <div class="trapcard"><h3><span class="b np">NumPy</span> حاصل ضرب يصير 0.0</h3><p>ضرب كثافات كثيرة يصغر بسرعة: <span id="trprod"></span>. مع 1000 بطريق يصير <code>0.0</code> بلا رسالة. اجمع اللوغاريتمات.</p><div class="tools"><a class="b np" href="#c11--prod">np.prod</a><a class="b sp" href="#c11--logpdf">norm.logpdf</a></div></div>
-  <div class="trapcard"><h3><span class="b py">Python</span> شروط صيغة العتبة</h3><p>الصيغة لصنفين بانتشار <b>واحد</b>، وm1 > m2. بانتشارين مختلفين لا تصلح أصلًا: الحدّان أو لا شيء (§5.4.1). وبتبديل m1 وm2 تعطي رقمًا خاطئًا بلا شكوى.</p><div class="tools"><a class="b py" href="#c13--thr">threshold</a></div></div>
-  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>argmax</code> على قناع كله False</h3><p>إذا لم يفز الصنف 1 في أي نقطة، يعيد <code>np.argmax</code> المكان 0، فيطبع البحث 1.0: أول نقطة في الشبكة.</p><div class="tools"><a class="b np" href="#c13--search">xs[np.argmax(…)]</a></div></div>
-  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>reshape</code> بالترتيب الخطأ</h3><p><code>gx</code> شكله (250, 300): صف لكل قيمة عمودية. <code>.reshape(300, 250)</code> يعمل بلا خطأ، لكن الرسم يخرج مشوهًا. اكتب <code>gx.shape</code>.</p><div class="tools"><a class="b np" href="#c14--sorted">reshape(gx.shape)</a><a class="b np" href="#c14--mesh">np.meshgrid</a></div></div>
-  <div class="trapcard"><h3><span class="b sk">scikit-learn</span> نتعلم من التدريب فقط</h3><p><code>fit</code> على <code>X_train</code>، و<code>predict</code> على <code>X_test</code>. إن درّبت على كل البطاريق، رأى النموذج بطاريق الاختبار مسبقًا، فلا يعود العدد اختبارًا.</p><div class="tools"><a class="b sk" href="#c14--fit">fit</a><a class="b sk" href="#c14--split">train_test_split</a></div></div>
-  <div class="trapcard"><h3><span class="b sk">scikit-learn</span> فرق بطريق أو بطريقين</h3><p>QDA أصاب 101 وLDA أصاب 99. مع <code>random_state=1</code>: <span id="trrs"></span>. فرق صغير يتغير مع التقسيم، فلا نحكم منه.</p><div class="tools"><a class="b sk" href="#c14--pred">predict</a><a class="b sk" href="#c14--split">random_state</a></div></div>
+  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>np.cov</code> بلا <code>.T</code></h3><p><code>np.cov</code> تريد كل ميزة في صف. بلا <code>.T</code> تعطي مصفوفة <span id="trcovs"></span>: تغاير كل بطريقين، لا تغاير الميزتين.</p><div class="tools"><a class="b np" href="#c12--cov">np.cov</a><a class="b np" href="#c12--tr">.T</a></div></div>
+  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>np.cov</code> تقسم على n−1</h3><p>بلا <code>bias=True</code> تقسم <code>np.cov</code> على n−1، أما الـ Notes والأرجحية العظمى فتقسم على n. مثلًا تباين زعانف Gentoo: <span id="trbias"></span>.</p><div class="tools"><a class="b np" href="#c12--cov">bias=True</a></div></div>
+  <div class="trapcard"><h3><span class="b pd">pandas</span> <code>.std()</code> و<code>.var()</code> على عمود</h3><p>على عمود pandas يقسمان على n−1، وعلى مصفوفة NumPy يقسمان على n. فالأمر نفسه يعطي رقمين مختلفين: <span id="trstd"></span>.</p><div class="tools"><a class="b np" href="#c11--npstd">x.std()</a><a class="b pd" href="#c11--dotcol">.values</a></div></div>
+  <div class="trapcard"><h3><span class="b np">NumPy</span> حاصل ضرب يصير 0.0</h3><p>ضرب كثافات كثيرة يصغّر الناتج بسرعة: <span id="trprod"></span>. ومع 1000 بطريق يصير <code>0.0</code> دون أي رسالة. لذلك اجمع اللوغاريتمات.</p><div class="tools"><a class="b np" href="#c11--prod">np.prod</a><a class="b sp" href="#c11--logpdf">norm.logpdf</a></div></div>
+  <div class="trapcard"><h3><span class="b py">Python</span> شروط صيغة العتبة</h3><p>الصيغة لصنفين لهما الانتشار <b>نفسه</b>، وm1 أكبر من m2. إذا اختلف الانتشار فلا تصلح أصلًا، فقد يكون هناك حدّان أو لا حد. وإذا بدّلت m1 وm2 تعطي رقمًا خاطئًا دون شكوى.</p><div class="tools"><a class="b py" href="#c13--thr">threshold</a></div></div>
+  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>argmax</code> على قناع كله False</h3><p>إذا لم يفز الصنف 1 عند أي نقطة، يعطي <code>np.argmax</code> المكان 0، فيطبع البحث 1.0: أول نقطة في الشبكة، لا حدًّا حقيقيًا.</p><div class="tools"><a class="b np" href="#c13--search">xs[np.argmax(…)]</a></div></div>
+  <div class="trapcard"><h3><span class="b np">NumPy</span> <code>reshape</code> بالترتيب الخطأ</h3><p><code>gx</code> شكله (250, 300): صف لكل قيمة عمق. <code>.reshape(300, 250)</code> يعمل دون خطأ، لكن الرسم يخرج مشوهًا. اكتب <code>gx.shape</code>.</p><div class="tools"><a class="b np" href="#c14--sorted">reshape(gx.shape)</a><a class="b np" href="#c14--mesh">np.meshgrid</a></div></div>
+  <div class="trapcard"><h3><span class="b sk">scikit-learn</span> نتعلم من التدريب فقط</h3><p><code>fit</code> على <code>X_train</code> فقط، و<code>predict</code> على <code>X_test</code>. إن درّبت النموذج على كل البطاريق، يكون قد رأى بطاريق الاختبار من قبل، فلا يبقى الاختبار اختبارًا.</p><div class="tools"><a class="b sk" href="#c14--fit">fit</a><a class="b sk" href="#c14--split">train_test_split</a></div></div>
+  <div class="trapcard"><h3><span class="b sk">scikit-learn</span> فرق بطريق أو بطريقين</h3><p>QDA أصاب 101 وLDA أصاب 99. ومع <code>random_state=1</code>: <span id="trrs"></span>. هذا فرق صغير يتغير حين نغيّر التقسيم، فلا نحكم به على أي النموذجين أفضل.</p><div class="tools"><a class="b sk" href="#c14--pred">predict</a><a class="b sk" href="#c14--split">random_state</a></div></div>
  </div>
  <nav class="pn" aria-label="التنقل بين الأقسام"></nav>
 </section>
@@ -918,129 +918,130 @@ const A1 = D.c11, A2 = D.c12, A3 = D.c13, A4 = D.c14;
 const E = {
  /* ---------- setup ---------- */
  warn: {l: "py", t: "new", n: 'warnings.filterwarnings("ignore")', s: `إخفاء ${T("رسائل التحذير", "warnings")}`,
-  d: `<p>بعض المكتبات تطبع ${T("تحذيرات", "warnings")} طويلة: ليست أخطاء، والكود يكمل. هذا السطر يخفيها حتى تبقى المخرجات نظيفة.</p><p>${C("import warnings; warnings…")}: الفاصلة المنقوطة ${C(";")} تضع أمرين في سطر واحد.</p>`},
- imp: {l: "py", t: "new", n: "import numpy as np, pandas as pd", s: `مكتبتان في سطر واحد، بفاصلة`,
-  d: `<p>${C("import")} يحمّل ${T("مكتبة", "library")}، و${C("as")} يعطيها اسمًا قصيرًا، كما في الأسابيع السابقة. الجديد: الفاصلة تحمّل مكتبتين في سطر واحد. النتيجة نفسها كسطرين.</p>`},
- from: {l: "sp", t: "new", n: "from scipy.stats import norm, multivariate_normal", s: `أخذ شيئين من ${C("scipy.stats")}`,
-  d: `<p>${C("norm")} هو ${T("التوزيع الطبيعي", "normal distribution")} بمتغير واحد، كما في الأسبوع 3. و${C("multivariate_normal")} هو الطبيعي بأكثر من متغير: مركزه ${T("متجه المتوسطات", "mean vector")} وشكله ${T("مصفوفة التغاير", "covariance matrix")}.</p><p>هذا المعمل يحمّله فقط. خلايا اليوم تحسب بالمصفوفات بنفسها، وهذا أوضح للفهم.</p>`},
- tts0: {l: "sk", t: "rev", wk: 2, ref: W2, n: "from sklearn.model_selection import train_test_split", s: `دالة تقسيم البيانات إلى ${T("تدريب", "train")} و${T("اختبار", "test")}`,
-  d: `<p>تقسم الجدول قسمين عشوائيين. مرّت في الأسبوع 2، ونستعملها في 1.4.</p>`},
+  d: `<p>بعض المكتبات تطبع ${T("رسائل تحذير", "warnings")} طويلة. هذه الرسائل ليست أخطاء، والكود يكمل عمله. لكي تبقى المخرجات نظيفة وسهلة القراءة، نخفيها بهذا السطر.</p><p>في الدفتر كتبنا أمرين في سطر واحد: ${C("import warnings; warnings…")}. الفاصلة المنقوطة ${C(";")} هي التي تفصل بين الأمرين.</p>`},
+ imp: {l: "py", t: "new", n: "import numpy as np, pandas as pd", s: `تحميل مكتبتين في سطر واحد`,
+  d: `<p>لنستعمل ${T("مكتبة", "library")} نحمّلها أولًا بـ ${C("import")}، ونعطيها اسمًا قصيرًا بـ ${C("as")}، كما في الأسابيع السابقة. الجديد هنا أننا حمّلنا مكتبتين في سطر واحد، وفصلنا بينهما بفاصلة. النتيجة نفسها لو كتبناهما في سطرين.</p>`},
+ from: {l: "sp", t: "new", n: "from scipy.stats import norm, multivariate_normal", s: `نأخذ أداتين من ${C("scipy.stats")}`,
+  d: `<p>نحتاج المنحنى الطبيعي، فنأخذه من مكتبة SciPy. ${C("norm")} هو ${T("التوزيع الطبيعي", "normal distribution")} لميزة واحدة، كما في الأسبوع 3. و${C("multivariate_normal")} هو التوزيع الطبيعي لأكثر من ميزة معًا.</p><p>هذا المعمل يحمّل الثاني فقط ولا يستعمله. في خلايا اليوم نحسب بأنفسنا خطوة خطوة، لأن هذا أوضح للفهم.</p>`},
+ tts0: {l: "sk", t: "rev", wk: 2, ref: W2, n: "from sklearn.model_selection import train_test_split", s: `دالة تقسم البيانات إلى ${T("تدريب", "train")} و${T("اختبار", "test")}`,
+  d: `<p>لكي نختبر النموذج على بطاريق لم يرها، نقسم الجدول قسمين بشكل عشوائي. شرحناها في الأسبوع 2، ونستعملها هنا في الخلية 1.4.</p>`},
  skm: {l: "sk", t: "new", n: "from sklearn.discriminant_analysis import …; from sklearn.naive_bayes import GaussianNB", s: `ثلاثة ${T("مصنِّفات", "classifiers")} جاهزة: LDA وQDA وnaive Bayes`,
-  d: `<p>ثلاثة نماذج الأسبوع جاهزة في scikit-learn:</p><ul><li>${C("LinearDiscriminantAnalysis")}: LDA، شكل واحد مشترك لكل الأنواع، فالحدود مستقيمة.</li><li>${C("QuadraticDiscriminantAnalysis")}: QDA، لكل نوع شكله، فالحدود منحنية.</li><li>${C("GaussianNB")}: ${T("بايز الساذج", "naive Bayes")} بمنحنى طبيعي لكل ${T("ميزة", "feature")}، بلا ميل.</li></ul><p>الأسماء طويلة، لكنها تعمل كلها بالطريقة نفسها: ${C("fit")} ثم ${C("predict")} (الخلية 1.4).</p>`},
- def: {l: "py", t: "rev", wk: 3, ref: W3("setup--def"), n: "def check(label, got, expected, tol=1e-3)", s: `تعريف ${T("دالة", "function")}، ومعامل بقيمة افتراضية`,
-  d: `<p>دالة التحقق التي تعرفها. الفرق المسموح ${C("tol")} صار 0.001.</p>`},
- allclose: {l: "np", t: "new", n: "np.allclose(a, b, atol=tol)", s: `هل كل الأرقام قريبة من بعضها؟ True أو False`,
-  d: `<p>تقارن ${T("مصفوفتين", "arrays")} عنصرًا بعنصر، وتعيد ${C("True")} إذا كان كل فرق أصغر من المسموح. لذلك تقبل دالة ${C("check")} الآن مصفوفة كاملة، مثل ${T("مصفوفة التغاير", "covariance matrix")} في المهمة 0.2.</p><p>لماذا لا نكتب ${C("==")}؟ لأن الحاسوب يقرّب: ${C("0.1 + 0.2 == 0.3")} يعطي False.</p>`,
-  a: [["a, b", "ما حسبته، وما هو صحيح"], ["atol", "أكبر فرق مسموح لكل عنصر"]]},
+  d: `<p>المصنِّفات الثلاثة التي درسناها هذا الأسبوع موجودة جاهزة في scikit-learn، فنحمّلها:</p><ul><li>${C("LinearDiscriminantAnalysis")} هو LDA. يفترض أن سحب الأنواع كلها لها الشكل نفسه، فتخرج الحدود بينها خطوطًا مستقيمة.</li><li>${C("QuadraticDiscriminantAnalysis")} هو QDA. يعطي كل نوع شكل سحابته الخاص، فتخرج الحدود منحنية.</li><li>${C("GaussianNB")} هو ${T("بايز الساذج", "naive Bayes")}. يرسم منحنى طبيعيًا لكل ميزة وحدها، ولا ينظر إلى ميل السحابة.</li></ul><p>الأسماء طويلة، لكن الثلاثة تُستعمل بالطريقة نفسها: ${C("fit")} ليتعلم النموذج، ثم ${C("predict")} ليتنبأ. نراها في الخلية 1.4.</p>`},
+ def: {l: "py", t: "rev", wk: 3, ref: W3("setup--def"), n: "def check(label, got, expected, tol=1e-3)", s: `تعريف ${T("دالة", "function")}، ولأحد معاملاتها قيمة جاهزة`,
+  d: `<p>دالة التحقق التي تعرفها من الأسابيع السابقة: تقارن إجابتك بالإجابة الصحيحة. الفرق المسموح بينهما ${C("tol")} صار 0.001.</p>`},
+ allclose: {l: "np", t: "new", n: "np.allclose(a, b, atol=tol)", s: `هل كل الأرقام قريبة من بعضها؟ تعطي True أو False`,
+  d: `<p>أحيانًا نريد أن نقارن جدولين من الأرقام، مثل ${T("مصفوفة التغاير", "covariance matrix")} في المهمة 0.2. ${C("np.allclose")} تقارن كل رقم بالرقم المقابل له. إذا كانت كل الفروق أصغر من المسموح تعطي ${C("True")}. لهذا صارت دالة ${C("check")} تقبل ${T("مصفوفة", "array")} كاملة.</p><p>لماذا لا نقارن بـ ${C("==")}؟ لأن الحاسوب يقرّب الأرقام العشرية قليلًا. مثلًا ${C("0.1 + 0.2 == 0.3")} تعطي False.</p>`,
+  a: [["a, b", "ما حسبته أنت، والإجابة الصحيحة"], ["atol", "أكبر فرق مسموح بين رقمين متقابلين"]]},
  list: {l: "py", t: "rev", wk: 3, ref: W3("setup--list"), n: "FEATURES = [ … ]", s: T("قائمة", "list"),
-  d: `<p>${T("قائمة", "list")} بأسماء أعمدة القياسات الأربعة. الاسم صار أقصر من الأسابيع السابقة: ${C("FEATURES")}.</p>`},
- try: {l: "py", t: "rev", wk: 3, ref: W3("setup--try"), n: "try: … except FileNotFoundError:", s: `جرّب، وإن فشل افعل شيئًا آخر ${T("", "exception")}`,
-  d: `<p>إن لم يوجد الملف بجانب الدفتر، نحمّل البيانات من الإنترنت.</p>`},
- dropna: {l: "pd", t: "rev", wk: 3, ref: W3("setup--dropna"), n: "df.dropna(subset=…).reset_index(drop=True)", s: `حذف الصفوف الناقصة ${T("", "NaN")} وإعادة الترقيم`,
-  d: `<p>بطريقان بلا قياسات يُحذفان، فيبقى ${D.npeng} من ${D.nraw}.</p>`},
+  d: `<p>نحفظ أسماء أعمدة القياسات الأربعة في ${T("قائمة", "list")} اسمها ${C("FEATURES")}، لنستعملها أكثر من مرة دون أن نكرر كتابتها.</p>`},
+ try: {l: "py", t: "rev", wk: 3, ref: W3("setup--try"), n: "try: … except FileNotFoundError:", s: `جرّب أمرًا، وإن فشل افعل شيئًا آخر ${T("", "exception")}`,
+  d: `<p>نحاول قراءة ملف البيانات من جانب الدفتر. إن لم نجده، نحمّل البيانات من الإنترنت بدلًا منه.</p>`},
+ dropna: {l: "pd", t: "rev", wk: 3, ref: W3("setup--dropna"), n: "df.dropna(subset=…).reset_index(drop=True)", s: `حذف الصفوف الناقصة ${T("", "NaN")} وإعادة ترقيم الصفوف`,
+  d: `<p>بطريقان ليس لهما قياسات، فنحذفهما. يبقى ${D.npeng} بطريقًا من ${D.nraw}.</p>`},
+
  len: {l: "py", t: "rev", wk: 3, ref: W3("setup--len"), n: "len(x)", s: `عدد العناصر ${T("", "length")}`,
-  d: `<p>${C("len(peng)")} = ${D.npeng}.</p>`},
+  d: `<p>${C("len(peng)")} يعطي عدد صفوف الجدول، أي عدد البطاريق: ${D.npeng}.</p>`},
 
  /* ---------- 0.1 ---------- */
- arr: {l: "np", t: "rev", wk: 4, ref: W4("c14--arr"), n: "np.array([[1, 2], [2, 4], [3, 3]])", s: `${T("مصفوفة", "array")} من قائمة قوائم: كل قائمة صف`, c: "c01-ax",
-  d: `<p>ثلاث قوائم داخلية، فثلاثة ${T("صفوف", "rows")}. وفي كل قائمة رقمان، فعمودان. الشكل ${T("", "shape")} (3, 2): ثلاث نقاط، ولكل نقطة ميزتان.</p>`},
- meanax: {l: "np", t: "rev", wk: 2, ref: W2, n: "X.mean(axis=0)", s: `متوسط لكل عمود = ${T("متجه المتوسطات", "mean vector")}`, c: "c01-ax",
-  d: `<p>${C("axis=0")} يطوي ${T("الصفوف", "rows")}: ينزل في كل عمود ويأخذ المتوسط. فيبقى رقم لكل ${T("ميزة", "feature")}.</p><p>هذا ${T("متجه المتوسطات", "mean vector")} μ في §5.2: مركز السحابة. عند X: (2, 3).</p><p>جرّب الأزرار في اللوحة: ${C("axis=1")} يعطي متوسطًا لكل نقطة، وهذا لا معنى له هنا.</p>`,
-  a: [["axis=0", "رقم لكل عمود (لكل ميزة). هذا ما نريده"], ["axis=1", "رقم لكل صف (لكل نقطة)"], ["(بلا axis)", "متوسط كل الأرقام معًا: رقم واحد"]]},
+ arr: {l: "np", t: "rev", wk: 4, ref: W4("c14--arr"), n: "np.array([[1, 2], [2, 4], [3, 3]])", s: `جدول أرقام ${T("", "array")} يمثّل النقاط الثلاث`, c: "c01-ax",
+  d: `<p>لتمثيل النقاط الثلاث نصنع جدولًا من الأرقام: نبني قائمة (الجدول) فيها ثلاث قوائم (النقاط). كل قائمة صغيرة هي نقطة واحدة، فيها رقمان يمثّلان المزايا. فيصير الجدول ثلاثة ${T("صفوف", "rows")} تمثّل النقاط، و${T("عمودين", "columns")} يمثّلان المزايا، ونقول إن ${T("شكله", "shape")} هو (3, 2).</p>`},
+ meanax: {l: "np", t: "rev", wk: 2, ref: W2, n: "X.mean(axis=0)", s: `متوسط كل عمود (كل ميزة): ${T("متجه المتوسطات", "mean vector")}`, c: "c01-ax",
+  d: `<p>لنحسب مركز السحابة نحسب متوسط كل ميزة، أي متوسط كل عمود. ${C("axis=0")} تعني: احسب المتوسط في كل عمود من أعلاه إلى أسفله.</p><p>العمود الأول فيه 1 و2 و3، ومتوسطها 2. والعمود الثاني فيه 2 و4 و3، ومتوسطها 3. فنحصل على (2, 3)، وهذا هو مركز السحابة. هذان المتوسطان معًا يشكّلان ${T("متجه المتوسطات", "mean vector")}.</p><p>جرّب الأزرار في اللوحة: ${C("axis=1")} يحسب متوسط كل صف، أي متوسط رقمَي النقطة الواحدة، وهذا لا يفيدنا هنا.</p>`,
+  a: [["axis=0", "متوسط لكل عمود، أي لكل ميزة. هذا ما نريده"], ["axis=1", "متوسط لكل صف، أي لكل نقطة"], ["(بلا axis)", "متوسط الأرقام الستة كلها: رقم واحد"]]},
 
  /* ---------- 1.1 ---------- */
- rowsel: {l: "pd", t: "new", n: 'peng[peng.species == "Gentoo"]', s: `اختيار ${T("صفوف", "rows")} بشرط: ${T("قناع", "mask")} بين قوسين`,
-  d: `<p>${C('peng.species == "Gentoo"')} ${T("قناع", "mask")}: ${D.npeng} قيمة True/False. ونضعه بين قوسين مربعين بعد اسم الجدول، فيبقى فقط الصفوف التي فيها True: ${A1.n} بطريق Gentoo.</p><p>هذه طريقة أقصر من ${C(".loc[شرط, عمود]")} التي رأيتها في الأسبوع 3.</p>`},
- dotcol: {l: "pd", t: "new", n: ".flipper_length_mm.values", s: `عمود باسمه بعد نقطة، ثم ${C(".values")}: مصفوفة NumPy`,
-  d: `<p>${C(".flipper_length_mm")} يأخذ عمودًا باسمه، مثل ${C('["flipper_length_mm"]')}. يعمل فقط إذا كان الاسم بلا مسافات.</p><p>${C(".values")} يحوّل العمود إلى ${T("مصفوفة", "array")} NumPy، مثل ${C(".to_numpy()")} في الأسبوع 3. فصار ${C("x")} ${A1.n} رقمًا.</p>`},
+ rowsel: {l: "pd", t: "new", n: 'peng[peng.species == "Gentoo"]', s: `نختار ${T("صفوف", "rows")} نوع واحد بشرط`,
+  d: `<p>نريد بطاريق Gentoo فقط. نكتب الشرط ${C('peng.species == "Gentoo"')}، فيعطينا لكل بطريق True إن كان Gentoo، وFalse إن لم يكن. هذه القائمة من True وFalse اسمها ${T("قناع", "mask")}.</p><p>نضع القناع بين قوسين مربعين بعد اسم الجدول، فتبقى الصفوف التي عندها True فقط: ${A1.n} بطريق Gentoo. هذه طريقة أقصر من ${C(".loc[شرط, عمود]")} التي رأيتها في الأسبوع 3.</p>`},
+ dotcol: {l: "pd", t: "new", n: ".flipper_length_mm.values", s: `نأخذ عمودًا باسمه، ثم نحوّله إلى مصفوفة NumPy`,
+  d: `<p>من بطاريق Gentoo نريد طول الزعنفة فقط. ${C(".flipper_length_mm")} يأخذ العمود بهذا الاسم، مثل ${C('["flipper_length_mm"]')}. هذه الطريقة تعمل فقط إذا كان اسم العمود بلا مسافات.</p><p>ثم ${C(".values")} يحوّل العمود إلى ${T("مصفوفة", "array")} NumPy، مثل ${C(".to_numpy()")} في الأسبوع 3. فيصير ${C("x")} ${A1.n} رقمًا: طول زعنفة كل بطريق.</p>`},
  npstd: {l: "np", t: "trap", n: "x.std()", s: `${T("الانحراف المعياري", "standard deviation")}: NumPy يقسم على n`, c: "c11-sd",
-  d: `<p>${C("x")} مصفوفة NumPy، فـ${C("x.std()")} يقسم على n، كما في ${T("الأرجحية العظمى", "maximum likelihood")} (§5.1): ${fx(A1.sd, 3)}.</p>`,
-  x: `<b>فخ:</b> على عمود pandas ${C("Series")}، ${C(".std()")} يقسم على n−1: ${fx(A1.sd1, 3)}. الأمر نفسه يعطي رقمًا آخر حسب نوع المتغير. لهذا أضفنا ${C(".values")}.`},
- linspace: {l: "np", t: "rev", wk: 3, ref: W3("c15--linspace"), n: "np.linspace(210, 225, 301)", s: `num رقمًا ${T("متساوية البعد", "evenly spaced")}، الطرفان يدخلان`, c: "c11-mu",
-  d: `<p>301 ${T("تخمين", "guess")} للمتوسط، من 210 إلى 225، والبعد بينها ${fx(A1.step, 2)} مم.</p>`},
- lcomp: {l: "py", t: "rev", wk: 2, ref: W2, n: "[… for mu in guesses]", s: `بناء ${T("قائمة", "list")} في سطر ${T("", "list comprehension")}`, c: "c11-mu",
-  d: `<p>لكل تخمين ${C("mu")} نحسب رقمًا واحدًا، فتخرج قائمة من 301 رقم: ${T("الأرجحية اللوغاريتمية", "log-likelihood")} لكل تخمين.</p>`},
- logpdf: {l: "sp", t: "new", n: "norm.logpdf(x, mu, sd).sum()", s: `لوغاريتم ${T("الكثافة", "density")} لكل سمكة، ثم المجموع`, c: "c11-mu",
-  d: `<p>${C("norm.logpdf")} = ln( ${C("norm.pdf")} ): لوغاريتم ارتفاع المنحنى عند كل بطريق. ${C("x")} مصفوفة، فيخرج ${A1.n} رقمًا. ثم ${C(".sum()")} يجمعها.</p><p>هذا ${T("الأرجحية اللوغاريتمية", "log-likelihood")} في §5.1: ln L(μ) = Σ ln p(xₖ | μ). اللوغاريتم يحوّل الضرب إلى جمع.</p><p>حرّك التخمين في اللوحة: المجموع أكبر ما يكون عند المتوسط.</p>`,
-  a: [["x", "البيانات: كل البطاريق معًا"], ["mu", "المتوسط الذي نجرّبه"], ["sd", "σ، ثابت هنا"]]},
- argmax: {l: "np", t: "rev", wk: 4, ref: W4("c13--argmax"), n: "guesses[np.argmax(loglik)]", s: `${T("مكان", "index")} أكبر قيمة، ثم التخمين في هذا المكان`, c: "c11-mu",
-  d: `<p>${C("np.argmax")} يعطي <b>المكان</b> ${A1.ibest}، لا القيمة. ثم ${C("guesses[…]")} يعطي التخمين في هذا المكان: ${fx(A1.best, 2)}. أقرب تخمين في الشبكة إلى المتوسط ${fx(A1.mean, 2)}.</p>`},
+  d: `<p>نحتاج مقدار انتشار الزعانف حول متوسطها. ${C("x.std()")} يحسب ${T("الانحراف المعياري", "standard deviation")}. ولأن ${C("x")} مصفوفة NumPy، فهو يقسم على n، كما تفعل ${T("الأرجحية العظمى", "maximum likelihood")}: ${fx(A1.sd, 3)}.</p>`,
+  x: `<b>فخ:</b> لو كان ${C("x")} عمود pandas، لقسم ${C(".std()")} على n−1 وأعطى ${fx(A1.sd1, 3)}. الأمر نفسه يعطي رقمًا مختلفًا حسب نوع المتغير، ولهذا أضفنا ${C(".values")}.`},
+ linspace: {l: "np", t: "rev", wk: 3, ref: W3("c15--linspace"), n: "np.linspace(210, 225, 301)", s: `أرقام ${T("متساوية البعد", "evenly spaced")}، والطرفان منها`, c: "c11-mu",
+  d: `<p>لا نعرف متوسط الزعانف، فنجرّب له 301 ${T("تخمين", "guess")}، من 210 إلى 225 مم. البعد بين كل تخمين والذي يليه ${fx(A1.step, 2)} مم.</p>`},
+ lcomp: {l: "py", t: "rev", wk: 2, ref: W2, n: "[… for mu in guesses]", s: `بناء ${T("قائمة", "list")} في سطر واحد ${T("", "list comprehension")}`, c: "c11-mu",
+  d: `<p>لكل تخمين ${C("mu")} نحسب رقمًا واحدًا يقول: كم يناسب هذا التخمين البيانات؟ فنحصل على قائمة من 301 رقم، رقم لكل تخمين. اسم هذا الرقم ${T("الأرجحية اللوغاريتمية", "log-likelihood")}.</p>`},
+ logpdf: {l: "sp", t: "new", n: "norm.logpdf(x, mu, sd).sum()", s: `لوغاريتم ${T("الكثافة", "density")} لكل بطريق، ثم مجموعها`, c: "c11-mu",
+  d: `<p>كيف نعرف هل التخمين مناسب؟ نرسم منحنى طبيعيًا مركزه التخمين، وننظر إلى ارتفاعه عند كل بطريق. ${C("norm.logpdf")} يعطينا لوغاريتم هذا الارتفاع لكل بطريق، أي ${A1.n} رقمًا. ثم ${C(".sum()")} يجمعها في رقم واحد.</p><p>كلما كان المجموع أكبر، كان التخمين أنسب للبيانات. ونجمع اللوغاريتمات بدل أن نضرب الارتفاعات، لأن الضرب يعطي رقمًا صغيرًا جدًا. هذا المجموع اسمه ${T("الأرجحية اللوغاريتمية", "log-likelihood")}.</p><p>حرّك التخمين في اللوحة: المجموع أكبر ما يكون عند متوسط البيانات.</p>`,
+  a: [["x", "البيانات: زعانف كل البطاريق"], ["mu", "التخمين الذي نجرّبه للمتوسط"], ["sd", "الانتشار، ثابت في كل التخمينات"]]},
+ argmax: {l: "np", t: "rev", wk: 4, ref: W4("c13--argmax"), n: "guesses[np.argmax(loglik)]", s: `${T("مكان", "index")} أكبر رقم، ثم التخمين في هذا المكان`, c: "c11-mu",
+  d: `<p>نريد التخمين صاحب أكبر مجموع. ${C("np.argmax")} لا يعطينا الرقم الأكبر نفسه، بل <b>مكانه</b> في القائمة: ${A1.ibest}. ثم ${C("guesses[…]")} يعطينا التخمين الموجود في هذا المكان: ${fx(A1.best, 2)}. وهو أقرب تخمين جرّبناه إلى متوسط البيانات ${fx(A1.mean, 2)}.</p>`},
  round: {l: "py", t: "rev", wk: 3, ref: W3("c12--round"), n: "round(x, 2)", s: `${T("تقريب", "rounding")} للطباعة`,
-  d: `<p>التقريب للطباعة فقط.</p>`},
+  d: `<p>نقرّب الرقم لتكون الطباعة أوضح فقط. الحساب نفسه لا يتغير.</p>`},
  plot: {l: "plt", t: "rev", wk: 3, ref: W3("c15--plot"), n: "plt.plot(guesses, loglik)", s: `رسم خط يصل النقاط`,
-  d: `<p>المنحنى في اللوحة هو هذا الرسم: التخمين أفقيًا، والأرجحية اللوغاريتمية عموديًا.</p>`},
- axvline: {l: "plt", t: "new", n: 'plt.axvline(x, color, ls="--")', s: `خط عمودي عند x`, c: "c11-mu",
-  d: `<p>يرسم خطًا ${T("عموديًا", "vertical")} يمتد على ارتفاع الرسم كله، عند ${C("x.mean()")}. نراه يمر بقمة المنحنى تمامًا.</p>`,
-  a: [["x", "مكان الخط على المحور الأفقي"], ["color", "اللون"], ["ls", `${T("نمط الخط", "line style")}: "--" متقطع`]]},
- prod: {l: "np", t: "trap", n: "np.prod(norm.pdf(x, …))", s: `${T("حاصل ضرب", "product")} كل العناصر: رقم صغير جدًا`, c: "c11-n",
-  d: `<p>${C("np.prod")} يضرب كل العناصر. هنا ${A1.n} ارتفاعًا، كل واحد أصغر من 0.07، فالناتج ${sci(A1.prod)}.</p><p>هذه ${T("الأرجحية", "likelihood")} نفسها قبل اللوغاريتم. غيّر عدد البطاريق في اللوحة: كل بطريق إضافي يصغّر الناتج أكثر.</p>`,
-  x: `<b>فخ:</b> أصغر رقم يحفظه الحاسوب نحو 10<sup>−308</sup>. مع 1000 بطريق يصير الضرب ${C("0.0")} بلا أي رسالة، وتتساوى كل التخمينات. لهذا نجمع اللوغاريتمات.`},
+  d: `<p>لنرى كل التخمينات معًا نرسمها: التخمين على المحور الأفقي، ومجموعه على المحور العمودي. المنحنى في اللوحة هو هذا الرسم.</p>`},
+ axvline: {l: "plt", t: "new", n: 'plt.axvline(x, color, ls="--")', s: `خط عمودي عند قيمة x`, c: "c11-mu",
+  d: `<p>لنقارن قمة المنحنى بمتوسط البيانات، نرسم خطًا ${T("عموديًا", "vertical")} عند ${C("x.mean()")}. نرى أنه يمر بالقمة تمامًا.</p>`,
+  a: [["x", "مكان الخط على المحور الأفقي"], ["color", "لون الخط"], ["ls", `${T("نمط الخط", "line style")}: "--" يعني متقطعًا`]]},
+ prod: {l: "np", t: "trap", n: "np.prod(norm.pdf(x, …))", s: `${T("حاصل ضرب", "product")} كل الأرقام: رقم صغير جدًا`, c: "c11-n",
+  d: `<p>لماذا نجمع اللوغاريتمات ولا نضرب الارتفاعات مباشرة؟ هذا السطر يجيب. ${C("np.prod")} يضرب ${A1.n} ارتفاعًا، كلها أصغر من 0.07، فيخرج رقم صغير جدًا: ${sci(A1.prod)}. هذا الرقم هو ${T("الأرجحية", "likelihood")} قبل أخذ اللوغاريتم.</p><p>غيّر عدد البطاريق في اللوحة: كل بطريق إضافي يجعل الناتج أصغر.</p>`,
+  x: `<b>فخ:</b> الحاسوب لا يحفظ رقمًا أصغر من نحو 10<sup>−308</sup>. مع 1000 بطريق يصير حاصل الضرب ${C("0.0")} دون أي رسالة، فتبدو كل التخمينات متساوية. لهذا نجمع اللوغاريتمات.`},
 
  /* ---------- 1.2 ---------- */
- cols2: {l: "pd", t: "rev", wk: 2, ref: W2, n: '[["flipper_length_mm", "body_mass_g"]].values', s: `عمودان معًا: قائمة أسماء بين قوسين`,
-  d: `<p>قوسان: الخارجي للاختيار، والداخلي ${T("قائمة", "list")} الأسماء. فيخرج جدول بعمودين، ثم ${C(".values")} يعطي ${T("مصفوفة", "array")} شكلها (${A2.shape.join(", ")}): صف لكل بطريق، وعمود لكل ميزة.</p>`},
+ cols2: {l: "pd", t: "rev", wk: 2, ref: W2, n: '[["flipper_length_mm", "body_mass_g"]].values', s: `نأخذ عمودين معًا`,
+  d: `<p>نريد ميزتين لكل بطريق: الزعنفة والكتلة. نكتب اسمي العمودين في ${T("قائمة", "list")}، ونضع القائمة بين قوسين بعد اسم الجدول. لهذا ترى قوسين مزدوجين: الخارجي للاختيار، والداخلي للقائمة. ثم ${C(".values")} يحوّل الناتج إلى ${T("مصفوفة", "array")} شكلها (${A2.shape.join(", ")}): صف لكل بطريق، وعمود لكل ميزة.</p>`},
  mvec: {l: "np", t: "rev", wk: 2, ref: W2, n: "G.mean(axis=0)", s: `${T("متجه المتوسطات", "mean vector")}، كما في 0.1`,
-  d: `<p>كما في الخلية 0.1: متوسط لكل عمود. μ = (${fx(A2.mu[0], 1)}, ${fx(A2.mu[1], 1)}).</p>`},
+  d: `<p>لنحسب مركز سحابة Gentoo نحسب متوسط كل عمود، كما في الخلية 0.1. متوسط الزعنفة ${fx(A2.mu[0], 1)} مم، ومتوسط الكتلة ${fx(A2.mu[1], 1)} غ.</p>`},
  cov: {l: "np", t: "new", n: "np.cov(G.T, bias=True)", s: `${T("مصفوفة التغاير", "covariance matrix")}`, c: "c12-bias",
-  d: `<p>تعطي مصفوفة 2×2: على ${T("القطر", "diagonal")} ${T("التباينان", "variances")}، وخارجه ${T("التغاير", "covariance")} σ₁₂ مرتين. هذه Σ في §5.2.</p><p>${C("np.cov")} تريد كل ${T("ميزة", "feature")} في ${T("صف", "row")}. بياناتنا ميزة في كل <b>عمود</b>، فنعطيها ${C("G.T")}.</p>`,
-  a: [["G.T", "البيانات، ميزة في كل صف"], ["bias=True", "نقسم على n: الأرجحية العظمى، كما في الـ Notes. بلا هذا: n−1"]],
-  x: `<b>فخ:</b> ${C("np.cov(G)")} بلا ${C(".T")} لا يعطي خطأ، بل مصفوفة (${A2.covGshape.join(", ")}): تغاير كل بطريقين!`},
+  d: `<p>نريد أن نصف شكل السحابة: كم تنتشر في كل اتجاه، وهل تميل؟ ${C("np.cov")} تعطينا جدولًا 2×2 اسمه ${T("مصفوفة التغاير", "covariance matrix")}:</p><ul><li>على القطر رقمان: انتشار الزعنفة، وانتشار الكتلة. اسم كل منهما ${T("التباين", "variance")}.</li><li>خارج القطر رقم واحد مكرر مرتين، يقول: هل تكبر الكتلة حين تكبر الزعنفة؟ اسمه ${T("التغاير", "covariance")}.</li></ul><p>انتبه: ${C("np.cov")} تريد كل ميزة في صف، وبياناتنا فيها كل ميزة في عمود. لذلك نقلب المصفوفة أولًا بـ ${C("G.T")}.</p>`,
+  a: [["G.T", "البيانات بعد القلب: كل ميزة في صف"], ["bias=True", "نقسم على n، كما في الأرجحية العظمى والـ Notes. بدونها تقسم على n−1"]],
+  x: `<b>فخ:</b> لو كتبت ${C("np.cov(G)")} بلا ${C(".T")} فلن تظهر رسالة خطأ، بل مصفوفة شكلها (${A2.covGshape.join(", ")}): تغاير كل بطريقين، وهذا بلا معنى!`},
  tr: {l: "np", t: "rev", wk: 2, ref: W2, n: "G.T", s: `${T("المنقول", "transpose")}: الصفوف تصير أعمدة`, c: "c12-T",
-  d: `<p>${C(".T")} يقلب المصفوفة: شكلها من (${A2.shape.join(", ")}) إلى (${A2.shape[1]}, ${A2.shape[0]}).</p>`},
- idx2: {l: "np", t: "new", n: "S[0, 1]", s: `عنصر في ${T("صف", "row")} و${T("عمود", "column")}، والعدّ من 0`, c: "c12-bias",
-  d: `<p>${C("S[i, j]")}: الصف i والعمود j. ${C("S[0, 0]")} تباين الزعنفة، و${C("S[1, 1]")} تباين الكتلة، و${C("S[0, 1]")} التغاير بينهما.</p><p>فالسطر هو صيغة ${T("الارتباط", "correlation")}: ρ = σ₁₂ / (σ₁ σ₂) = ${fx(A2.rho, 3)}.</p>`},
+  d: `<p>${C(".T")} يقلب المصفوفة، فتصير الصفوف أعمدة والأعمدة صفوفًا. يتغير شكلها من (${A2.shape.join(", ")}) إلى (${A2.shape[1]}, ${A2.shape[0]}).</p>`},
+ idx2: {l: "np", t: "new", n: "S[0, 1]", s: `رقم واحد من المصفوفة: ${T("صفه", "row")} و${T("عموده", "column")}، والعدّ يبدأ من 0`, c: "c12-bias",
+  d: `<p>لنقرأ رقمًا واحدًا من المصفوفة نكتب رقم صفه ورقم عموده: ${C("S[i, j]")}، والعدّ يبدأ من 0. ${C("S[0, 0]")} تباين الزعنفة، و${C("S[1, 1]")} تباين الكتلة، و${C("S[0, 1]")} التغاير بينهما.</p><p>التغاير وحده رقم له وحدات، فلا نعرف منه هل الميل قوي أم ضعيف. لذلك نقسمه على حاصل ضرب الانحرافين المعياريين، فنحصل على رقم بين −1 و1 اسمه ${T("الارتباط", "correlation")}: ${fx(A2.rho, 3)}.</p>`},
  sqrt: {l: "np", t: "rev", wk: 1, ref: W1, n: "np.sqrt(…)", s: `${T("الجذر التربيعي", "square root")}`,
-  d: `<p>${C("np.sqrt(S[0, 0] * S[1, 1])")} = σ₁ × σ₂، لأن الجذر للتباين هو الانحراف المعياري.</p>`},
- rround: {l: "np", t: "rev", wk: 2, ref: W2, n: "mu.round(1)", s: `تقريب كل عناصر ${T("المصفوفة", "array")}`,
-  d: `<p>يقرّب كل عنصر للطباعة.</p>`},
+  d: `<p>جذر التباين هو الانحراف المعياري. لذلك ${C("np.sqrt(S[0, 0] * S[1, 1])")} يعطي حاصل ضرب الانحراف المعياري للزعنفة في الانحراف المعياري للكتلة.</p>`},
+ rround: {l: "np", t: "rev", wk: 2, ref: W2, n: "mu.round(1)", s: `تقريب كل أرقام ${T("المصفوفة", "array")}`,
+  d: `<p>نقرّب كل رقم لتكون الطباعة أوضح.</p>`},
  scatter: {l: "plt", t: "new", n: "plt.scatter(x, y, s=10)", s: `${T("مخطط انتشار", "scatter plot")}: نقطة لكل بطريق`, c: "c12-units",
-  d: `<p>يرسم نقطة عند كل زوج (x, y). هنا الزعنفة أفقيًا والكتلة عموديًا، فنرى ${T("الميل", "tilt")}: البطريق الأطول زعنفة أثقل غالبًا.</p><p>${C("G[:, 0]")}: كل الصفوف، العمود 0. و${C("G[:, 1]")} العمود 1.</p>`,
-  a: [["x, y", "مصفوفتان بالطول نفسه"], ["s", "حجم النقطة"]]},
+  d: `<p>لنرى السحابة بأعيننا نرسم نقطة لكل بطريق: الزعنفة على المحور الأفقي، والكتلة على المحور العمودي. فنرى أن السحابة ${T("تميل", "tilt")} إلى الأعلى: البطريق الأطول زعنفة أثقل غالبًا.</p><p>${C("G[:, 0]")} يعني كل الصفوف من العمود 0 (الزعنفة)، و${C("G[:, 1]")} كل الصفوف من العمود 1 (الكتلة).</p>`,
+  a: [["x, y", "القيم الأفقية والعمودية، بالعدد نفسه"], ["s", "حجم النقطة"]]},
 
  /* ---------- 1.3 ---------- */
  thr: {l: "py", t: "new", n: "def threshold(m1, m2, s, P1)", s: `صيغة ${T("العتبة", "threshold")} في سطر واحد`, c: "c13-p",
-  d: `<p>صيغة §5.4 كما هي: x* = (μ₁ + μ₂)/2 + σ²/(μ₁ − μ₂) · ln(P(ω₂)/P(ω₁)). مع صنفين، P(ω₂) = 1 − P1.</p><p>${T("نص التوثيق", "docstring")} يقول الشرطين: انتشار واحد s للصنفين، وm1 > m2. عندها نقول «صنف 1» فوق العتبة.</p>`,
-  x: `<b>فخ:</b> إذا بدّلت m1 وm2، تعطي الدالة رقمًا (${fx(A3.swap, 3)}) بلا رسالة خطأ، لكن معناه انقلب.`},
+  d: `<p>عندنا صنفان لهما الانتشار نفسه، ونريد النقطة على المحور التي تفصل بينهما، وهي ${T("العتبة", "threshold")}. بدل البحث عنها نقطة نقطة، نكتب صيغتها من الـ Notes كما هي في دالة.</p><p>تبدأ الصيغة من منتصف المتوسطين، ثم يحرّكها ${T("الاحتمال القبلي", "prior")} بعيدًا عن الصنف الأكثر شيوعًا. ومع صنفين، احتمال الصنف الثاني هو 1 − P1.</p><p>النص تحت سطر ${C("def")} يذكّرنا بشرطين: انتشار واحد s للصنفين، وأن m1 أكبر من m2. عندها يكون «الصنف 1» فوق العتبة.</p>`,
+  x: `<b>فخ:</b> لو بدّلت m1 وm2 فستعطيك الدالة رقمًا (${fx(A3.swap, 3)}) دون أي رسالة خطأ، لكن معناه انقلب.`},
  pow: {l: "py", t: "rev", wk: 2, ref: W2, n: "s**2", s: `${T("الأس", "power")}: s تربيع`,
-  d: `<p>${C("**")} للأس في Python. ${C("^")} شيء آخر تمامًا.</p>`},
+  d: `<p>في Python نكتب الأس بـ ${C("**")}. أما ${C("^")} فهي عملية أخرى تمامًا.</p>`},
  log: {l: "np", t: "new", n: "np.log(…)", s: `${T("اللوغاريتم الطبيعي", "natural log")} ln`, c: "c13-p",
-  d: `<p>${C("np.log")} هو ln، بالأساس e. وللأساس 10 نكتب ${C("np.log10")}.</p><p>${C("np.log((1 - P1) / P1)")} سالب حين P1 > 0.5، فتتحرك العتبة نحو الصنف 2.</p>`},
+  d: `<p>${C("np.log")} هو اللوغاريتم الطبيعي ln. وللأساس 10 نكتب ${C("np.log10")}.</p><p>إذا كان الصنف 1 أكثر شيوعًا (P1 أكبر من 0.5)، يكون ${C("np.log((1 - P1) / P1)")} سالبًا، فتتحرك العتبة نحو الصنف 2، ويأخذ الصنف 1 جزءًا أكبر من المحور.</p>`},
  call3: {l: "py", t: "rev", wk: 4, ref: W4("c12--pcall"), n: "threshold(7, 4, 1, 0.6)", s: `${T("استدعاء", "call")} الدالة بأرقام الأسبوع 4`, c: "c13-p",
-  d: `<p>القاروص N(7, 1)، والسلمون N(4, 1)، وP(قاروص) = 0.6. فالعتبة ${fx(A3.f, 3)}: حد الأسبوع 4 نفسه.</p>`},
+  d: `<p>نجرّب الدالة على مثال الأسبوع 4: القاروص N(7, 1)، والسلمون N(4, 1)، واحتمال القاروص 0.6. فتعطي العتبة ${fx(A3.f, 3)}، وهي الحد نفسه الذي وجدناه في الأسبوع 4.</p>`},
  grid: {l: "np", t: "rev", wk: 4, ref: W4("c13--gvec"), n: "norm.pdf(xs, 7, 1) * 0.6", s: `${T("الدرجة", "score")} عند 90001 نقطة مرة واحدة`, c: "c13-s",
-  d: `<p>${T("الأرجحية", "likelihood")} × ${T("الاحتمال القبلي", "prior")} عند كل نقطة في الشبكة. البعد بين النقاط ${fx(A3.step, 4)}.</p>`},
+  d: `<p>لنتحقق من الصيغة نبحث عن الحد كما في الأسبوع 4. نحسب درجة كل صنف عند كل نقطة من الشبكة: ${T("الأرجحية", "likelihood")} مضروبة في ${T("الاحتمال القبلي", "prior")}. البعد بين نقطتين ${fx(A3.step, 4)}.</p>`},
  search: {l: "np", t: "trap", n: "xs[np.argmax(score1 > score2)]", s: `أول نقطة يفوز فيها الصنف 1`, c: "c13-s",
-  d: `<p>${C("score1 > score2")} ${T("قناع", "mask")}: False يسار الحد، وTrue يمينه. و${C("np.argmax")} على قناع يعطي مكان أول True. فهذا الحد بالبحث: ${fx(A3.search, 3)}، والصيغة ${fx(A3.f, 3)}.</p>`,
-  x: `<b>فخ:</b> إذا لم يوجد أي True، يعيد ${C("np.argmax")} المكان 0 بلا شكوى، فيطبع ${fx(A3.allfalse, 1)}: أول نقطة في الشبكة.`},
+  d: `<p>نريد أول نقطة تصبح فيها درجة الصنف 1 أكبر. ${C("score1 > score2")} يعطي لكل نقطة False يسار الحد، وTrue يمينه. و${C("np.argmax")} على هذه القائمة يعطي مكان أول True. فالحد بالبحث ${fx(A3.search, 3)}، وبالصيغة ${fx(A3.f, 3)}: النتيجة نفسها.</p>`,
+  x: `<b>فخ:</b> إذا لم توجد أي True، يعطي ${C("np.argmax")} المكان 0 دون أي شكوى، فيطبع البحث ${fx(A3.allfalse, 1)}: أول نقطة في الشبكة، لا حدًّا حقيقيًا.`},
 
  /* ---------- 1.4 ---------- */
- vals2: {l: "pd", t: "rev", wk: 2, ref: W2, n: 'peng[["bill_length_mm", "bill_depth_mm"]].values', s: `${T("الميزات", "features")}: عمودان، مصفوفة (342, 2)`,
-  d: `<p>كما في 1.2، لكن لكل البطاريق: طول المنقار وعمقه. و${C("yb")} الأسماء: ${D.npeng} نصًّا.</p>`},
- split: {l: "sk", t: "rev", wk: 2, ref: W2, n: "train_test_split(Xb, yb, test_size=0.3, random_state=0, stratify=yb)", s: `70% ${T("تدريب", "train")}، 30% ${T("اختبار", "test")}، بالنسب نفسها`, c: "c14-out",
-  d: `<p>${A4.ntrain} بطريقًا للتدريب و${A4.ntest} للاختبار. ${C("stratify=yb")} يحفظ نسب الأنواع في القسمين: في الاختبار ${A4.test_counts.Adelie} Adelie و${A4.test_counts.Chinstrap} Chinstrap و${A4.test_counts.Gentoo} Gentoo.</p>`},
- models: {l: "sk", t: "new", n: '{"LDA": LinearDiscriminantAnalysis(), …}', s: `${T("قاموس", "dict")} من ثلاثة ${T("نماذج", "models")} فارغة`, c: "c14-m",
-  d: `<p>الأقواس ${C("()")} بعد الاسم تصنع ${T("كائنًا", "object")} جديدًا: نموذجًا لم يتعلم شيئًا بعد. نحفظ الثلاثة في قاموس: الاسم مفتاح، والنموذج قيمة.</p><p>هكذا نجرّب الثلاثة بحلقة واحدة، بالكود نفسه.</p>`},
+ vals2: {l: "pd", t: "rev", wk: 2, ref: W2, n: 'peng[["bill_length_mm", "bill_depth_mm"]].values', s: `${T("المزايا", "features")}: عمودان، مصفوفة (342, 2)`,
+  d: `<p>نصنّف البطاريق بميزتين: طول المنقار وعمقه. نأخذ العمودين كما في 1.2، لكن لكل البطاريق هذه المرة. و${C("yb")} فيه اسم نوع كل بطريق: ${D.npeng} اسمًا.</p>`},
+ split: {l: "sk", t: "rev", wk: 2, ref: W2, n: "train_test_split(Xb, yb, test_size=0.3, random_state=0, stratify=yb)", s: `70% ${T("للتدريب", "train")} و30% ${T("للاختبار", "test")}، بنسب الأنواع نفسها`, c: "c14-out",
+  d: `<p>لنعرف هل النموذج جيد، نختبره على بطاريق لم يرها في التدريب. لذلك نقسم البطاريق: ${A4.ntrain} للتدريب و${A4.ntest} للاختبار.</p><p>${C("stratify=yb")} يحافظ على نسبة كل نوع في القسمين. ففي الاختبار ${A4.test_counts.Adelie} Adelie و${A4.test_counts.Chinstrap} Chinstrap و${A4.test_counts.Gentoo} Gentoo.</p>`},
+ models: {l: "sk", t: "new", n: '{"LDA": LinearDiscriminantAnalysis(), …}', s: `${T("قاموس", "dict")} فيه ثلاثة ${T("نماذج", "models")} لم تتعلم بعد`, c: "c14-m",
+  d: `<p>نريد أن نجرّب النماذج الثلاثة بالكود نفسه. لذلك نضعها في ${T("قاموس", "dict")}: الاسم مفتاح، والنموذج قيمة. ثم نمرّ عليها بحلقة واحدة.</p><p>القوسان ${C("()")} بعد اسم النموذج يصنعان نموذجًا جديدًا لم يتعلم شيئًا بعد.</p>`},
  subplots: {l: "plt", t: "new", n: "fig, ax = plt.subplots(1, 3, figsize=(14, 4), sharey=True)", s: `ثلاثة رسوم جنبًا إلى جنب`,
-  d: `<p>يصنع ${T("شكلًا", "figure")} ${C("fig")} فيه صف واحد من ثلاثة ${T("محاور رسم", "axes")}. ${C("ax")} مصفوفة من ثلاثة: ${C("ax[0]")} و${C("ax[1]")} و${C("ax[2]")}، رسم لكل نموذج.</p>`,
-  a: [["1, 3", "صف واحد، ثلاثة أعمدة"], ["figsize", "العرض والارتفاع بالبوصة"], ["sharey=True", "المحور العمودي نفسه للثلاثة، فتقارن بسهولة"]]},
+  d: `<p>لنقارن النماذج الثلاثة بنظرة واحدة، نرسم ثلاثة رسوم في صف واحد. ${C("fig")} هو ${T("الشكل", "figure")} كله، و${C("ax")} فيه الرسوم الثلاثة: ${C("ax[0]")} و${C("ax[1]")} و${C("ax[2]")}، رسم لكل نموذج.</p>`,
+  a: [["1, 3", "صف واحد فيه ثلاثة رسوم"], ["figsize", "عرض الشكل وارتفاعه بالبوصة"], ["sharey=True", "المحور العمودي نفسه للرسوم الثلاثة، فتسهل المقارنة"]]},
  mesh: {l: "np", t: "new", n: "np.meshgrid(np.linspace(30, 61, 300), np.linspace(12.5, 22, 250))", s: `${T("شبكة", "grid")} نقاط تغطي الرسم`, c: "c14-m",
-  d: `<p>من 300 قيمة أفقية و250 عمودية، يصنع كل الأزواج: ${A4.gshape[0]} × ${A4.gshape[1]} = ${A4.gshape[0] * A4.gshape[1]} نقطة. ${C("gx")} فيه الطول عند كل نقطة، و${C("gy")} العمق. الشكلان (${A4.gshape.join(", ")}): صف لكل قيمة عمودية.</p><p>نصنّف كل نقطة في الشبكة، فنرى ${T("مناطق القرار", "decision regions")}. اللوحة تستعمل شبكة أخشن (${A4.cx[2]} × ${A4.cy[2]}) لترسم أسرع.</p>`},
- zip: {l: "py", t: "new", n: "for a, (name, m) in zip(ax, models.items()):", s: `المرور على شيئين معًا، زوجًا زوجًا`,
-  d: `<p>${C("zip")} يمشي على القائمتين معًا: الرسم الأول مع النموذج الأول، والثاني مع الثاني… و${C("(name, m)")} ${T("يوزع", "unpacks")} زوج القاموس على اسمين.</p>`},
+  d: `<p>نريد أن نرى ماذا يقول النموذج في كل مكان من الرسم، لا عند البطاريق فقط. لذلك نصنع شبكة نقاط تغطي الرسم كله، ثم نصنّف كل نقطة.</p><p>نأخذ 300 قيمة للطول و250 قيمة للعمق، و${C("np.meshgrid")} يصنع منها كل الأزواج: ${A4.gshape[0]} × ${A4.gshape[1]} = ${A4.gshape[0] * A4.gshape[1]} نقطة. ${C("gx")} فيه طول المنقار عند كل نقطة، و${C("gy")} عمقه. ولون كل نقطة بعد التصنيف يرسم ${T("مناطق القرار", "decision regions")}.</p><p>اللوحة تستعمل شبكة أصغر (${A4.cx[2]} × ${A4.cy[2]}) لترسم أسرع.</p>`},
+ zip: {l: "py", t: "new", n: "for a, (name, m) in zip(ax, models.items()):", s: `نمرّ على شيئين معًا، زوجًا زوجًا`,
+  d: `<p>نريد أن يذهب كل نموذج إلى رسمه. ${C("zip")} يمشي على القائمتين معًا: الرسم الأول مع النموذج الأول، والثاني مع الثاني، وهكذا. و${C("(name, m)")} يفصل كل زوج من القاموس إلى اسمين: اسم النموذج، والنموذج نفسه.</p>`},
  fit: {l: "sk", t: "rev", wk: 2, ref: W2, n: "m.fit(X_train, y_train)", s: `${T("التدريب", "training")}: النموذج يتعلم من بيانات التدريب`, c: "c14-m",
-  d: `<p>لكل نوع يقدّر النموذج ${T("متجه المتوسطات", "mean vector")} و${T("الاحتمال القبلي", "prior")}، وشكل السحابة: LDA مصفوفة واحدة مشتركة، وQDA مصفوفة لكل نوع، وnaive Bayes تباينين لكل نوع. كل هذا ${T("الأرجحية العظمى", "maximum likelihood")} من §5.1 و§5.2.</p><p>مثال: متوسط Chinstrap في التدريب (${A4.means.Chinstrap.join(", ")}).</p>`},
+  d: `<p>هنا يتعلم النموذج. لكل نوع يحسب من بيانات التدريب: مركز سحابته (${T("متجه المتوسطات", "mean vector")})، ونسبة النوع (${T("الاحتمال القبلي", "prior")})، وشكل سحابته. والفرق بين النماذج في الشكل:</p><ul><li>LDA يحسب شكلًا واحدًا مشتركًا للأنواع كلها.</li><li>QDA يحسب شكلًا لكل نوع.</li><li>naive Bayes يحسب انتشار كل ميزة وحدها، دون ميل.</li></ul><p>مثال: مركز Chinstrap في التدريب (${A4.means.Chinstrap.join(", ")}).</p>`},
  pred: {l: "sk", t: "new", n: "(m.predict(X_test) == y_test).sum()", s: `${T("التنبؤ", "prediction")}، ثم عدد الإجابات الصحيحة`, c: "c14-m",
-  d: `<p>${C("predict")} يعطي اسم نوع لكل بطريق اختبار: النوع ذو ${T("الدرجة", "score")} الأكبر. نقارن بالأسماء الحقيقية، فيخرج ${T("قناع", "mask")}، و${C(".sum()")} يعدّ الـ True.</p><p>على المنقار: LDA ${A4.acc.LDA}، QDA ${A4.acc.QDA}، naive Bayes ${A4.acc["naive Bayes"]} من ${A4.ntest}.</p>`},
+  d: `<p>بعد التدريب نسأل النموذج عن بطاريق الاختبار. ${C("predict")} يعطي لكل بطريق النوع صاحب أكبر ${T("درجة", "score")}. نقارن إجاباته بالأنواع الحقيقية، فنحصل على True لكل إجابة صحيحة، ثم ${C(".sum()")} يعدّها.</p><p>بميزتي المنقار: LDA أصاب ${A4.acc.LDA}، وQDA ${A4.acc.QDA}، وnaive Bayes ${A4.acc["naive Bayes"]}، من ${A4.ntest}.</p>`},
  cr: {l: "np", t: "new", n: "np.c_[gx.ravel(), gy.ravel()]", s: `من شبكتين إلى جدول نقاط: عمود لكل ميزة`,
-  d: `<p>${C(".ravel()")} يفرد المصفوفة ثنائية الأبعاد في صف طويل: ${A4.gshape[0] * A4.gshape[1]} رقمًا. و${C("np.c_[a, b]")} يضع الصفين جنبًا إلى جنب كعمودين. فيخرج شكل (${A4.gshape[0] * A4.gshape[1]}, 2)، مثل ${C("X_test")}، فيقبله ${C("predict")}.</p>`},
- sorted: {l: "np", t: "new", n: "np.searchsorted(m.classes_, …).reshape(gx.shape)", s: `من أسماء الأنواع إلى أرقام 0، 1، 2، ثم شكل الشبكة`, c: "c14-m",
-  d: `<p>${C("predict")} يعطي نصوصًا، والرسم يريد أرقامًا. ${C("m.classes_")} الأسماء مرتبة: ${A4.classes.map(c => C(c)).join("، ")}. و${C("np.searchsorted")} يعطي مكان كل اسم فيها: 0 أو 1 أو 2.</p><p>${C(".reshape(gx.shape)")} يعيد الصف الطويل إلى شكل الشبكة (${A4.gshape.join(", ")}).</p>`,
-  x: `<b>فخ:</b> ${C(".reshape(300, 250)")} لا يعطي خطأ (العدد نفسه)، لكنه يخلط النقاط فتخرج مناطق مشوهة. استعمل ${C("gx.shape")} دائمًا.`},
+  d: `<p>${C("predict")} يريد جدولًا مثل ${C("X_test")}: صف لكل نقطة، وعمود لكل ميزة. لكن الشبكة عندنا جدولان منفصلان. ${C(".ravel()")} يحوّل كل جدول إلى صف واحد طويل فيه ${A4.gshape[0] * A4.gshape[1]} رقمًا. ثم ${C("np.c_[a, b]")} يضع الصفين جنبًا إلى جنب كعمودين. فيصير الشكل (${A4.gshape[0] * A4.gshape[1]}, 2)، ويقبله ${C("predict")}.</p>`},
+ sorted: {l: "np", t: "new", n: "np.searchsorted(m.classes_, …).reshape(gx.shape)", s: `من أسماء الأنواع إلى أرقام 0 و1 و2، ثم بشكل الشبكة`, c: "c14-m",
+  d: `<p>${C("predict")} يعطي أسماء أنواع، والرسم يحتاج أرقامًا. ${C("m.classes_")} فيه الأسماء مرتبة: ${A4.classes.map(c => C(c)).join("، ")}. و${C("np.searchsorted")} يعطي مكان كل اسم في هذا الترتيب: 0 أو 1 أو 2.</p><p>ثم ${C(".reshape(gx.shape)")} يعيد الصف الطويل إلى شكل الشبكة (${A4.gshape.join(", ")})، ليُرسم.</p>`,
+  x: `<b>فخ:</b> ${C(".reshape(300, 250)")} لا يعطي خطأ لأن عدد النقاط هو نفسه، لكنه يخلط ترتيبها فتخرج المناطق مشوهة. استعمل ${C("gx.shape")} دائمًا.`},
  contour: {l: "plt", t: "new", n: "a.contourf(…); a.contour(…)", s: `تلوين ${T("مناطق القرار", "decision regions")} ورسم ${T("الحدود", "boundaries")}`, c: "c14-m",
-  d: `<p>${C("contourf")} يلوّن كل منطقة بلونها (f = filled). و${C("contour")} يرسم الخطوط بينها فقط: الخط عند 0.5 بين 0 و1، وعند 1.5 بين 1 و2.</p>`,
-  a: [["levels", "أين تقع الحدود بين الأرقام"], ["alpha=0.15", "شفافية، لنرى النقاط فوق الألوان"], ['colors="k"', "حدود سوداء"]]},
+  d: `<p>${C("contourf")} يلوّن كل منطقة بلون نوعها (f تعني filled، أي ملوّنة). و${C("contour")} يرسم الخطوط بين المناطق فقط: الخط عند 0.5 يفصل النوع 0 عن النوع 1، والخط عند 1.5 يفصل النوع 1 عن النوع 2.</p>`,
+  a: [["levels", "أين تقع الخطوط بين الأرقام"], ["alpha=0.15", "لون شفاف، لنرى النقاط فوق الألوان"], ['colors="k"', "خطوط سوداء"]]},
  settitle: {l: "plt", t: "new", n: 'a.set_title(f"…")', s: `عنوان رسم واحد من الثلاثة`,
-  d: `<p>مع ${C("plt.subplots")} نكتب على كل رسم وحده: ${C("a.set_title")} و${C("a.set_xlabel")} و${C("a.scatter")}، بدل ${C("plt.title")}.</p>`}
+  d: `<p>مع ${C("plt.subplots")} نكتب على كل رسم وحده. لذلك نستعمل ${C("a.set_title")} و${C("a.set_xlabel")} و${C("a.scatter")}، بدل ${C("plt.title")}.</p>`}
 };
 /* T("", en) gives a bare English tag after an Arabic phrase: tidy the leading space */
 /* shapes such as (100000, 3) or (3,) are isolated LTR so the Arabic sentence does not reorder them */
@@ -1227,7 +1228,7 @@ const VARS = {
  c01: [
   {n: "X", t: "array · shape (3, 2)", line: 1, title: T("مصفوفة", "array"),
    code: `<span class="v">X</span> = np.array([<span class="kA">[1, 2]</span>, <span class="kA">[2, 4]</span>, <span class="kA">[3, 3]</span>])`,
-   lines: [`${T("مصفوفة", "array")} من 3 ${T("صفوف", "rows")}: كل <span class="kAc">قائمة داخلية</span> نقطة واحدة.`, `وعمودان: الميزة الأولى والثانية.`, `هذا ترتيب البيانات في كل الأسبوع: صف لكل نقطة، وعمود لكل ميزة.`],
+   lines: [`جدول أرقام ${T("", "array")} فيه 3 ${T("صفوف", "rows")}: كل <span class="kAc">قائمة صغيرة</span> نقطة واحدة.`, `وفيه عمودان: الميزة الأولى، والميزة الثانية.`, `هكذا نرتّب البيانات طوال الأسبوع: صف لكل نقطة، وعمود لكل ميزة.`],
    shape: sh("X.shape → (3, 2)", "3 نقاط، ميزتان"), pic: () => matPic([[1, 2], [2, 4], [3, 3]], "X")}],
  c11: [
   {n: "x", t: `array · shape (${A1.n},)`, line: 1, title: T("مصفوفة", "array"),
@@ -1235,7 +1236,7 @@ const VARS = {
    lines: [`<span class="kAc">الشرط</span> أبقى صفوف Gentoo: ${A1.n} صفًا.`, `ثم أخذنا <span class="kBc">عمود الزعنفة</span>، و${C(".values")} حوّله إلى ${T("مصفوفة", "array")} NumPy.`, `القيم أعداد ${T("عشرية", "float")} بالمليمتر.`],
    shape: sh(`x.shape → (${A1.n},)`), pic: () => arrPic([...A1.x10.slice(0, 6).map(v => v.toFixed(1)), "…"], "x", `${A1.n} values · mean ${fx(A1.mean, 2)}`)},
   {n: "sd", t: `float64 · ${fx(A1.sd, 3)}`, line: 2, title: T("الانحراف المعياري", "standard deviation"),
-   code: `<span class="v">sd</span> = x.std()`, lines: [`رقم واحد: σ بالقسمة على n.`, `ثابت في كل التخمينات: نبحث عن μ وحده.`],
+   code: `<span class="v">sd</span> = x.std()`, lines: [`رقم واحد: انتشار الزعانف حول متوسطها، بالقسمة على n.`, `يبقى ثابتًا في كل التخمينات، لأننا نبحث عن المتوسط وحده.`],
    shape: sh(`sd → ${A1.sd}`), pic: () => scalarPic("sd", fx(A1.sd, 4), "mm, divide by n")},
   {n: "guesses", t: "array · shape (301,)", line: 3, title: T("مصفوفة", "array"),
    code: `<span class="v">guesses</span> = np.linspace(210, 225, <span class="kA">301</span>)`,
@@ -1243,7 +1244,7 @@ const VARS = {
    shape: sh("guesses.shape → (301,)"), pic: () => arrPic(["210.00", "210.05", "210.10", "…", "224.95", "225.00"], "guesses", "step 0.05")},
   {n: "loglik", t: "list · len 301", line: 4, title: T("قائمة", "list"),
    code: `<span class="v">loglik</span> = [<span class="kA">norm.logpdf(x, mu, sd).sum()</span> for mu in guesses]`,
-   lines: [`${T("قائمة", "list")} Python، لا مصفوفة: بُنيت بالأقواس المربعة.`, `فيها رقم لكل تخمين: <span class="kAc">مجموع ${A1.n} لوغاريتمًا</span>.`, `كل الأرقام سالبة، لأن كل كثافة هنا أصغر من 1. الأكبر هو الأقرب إلى الصفر: ${fx(A1.llmax, 2)}.`],
+   lines: [`${T("قائمة", "list")} Python، لا مصفوفة: بُنيت بالأقواس المربعة.`, `فيها رقم لكل تخمين: <span class="kAc">مجموع ${A1.n} لوغاريتمًا</span>.`, `كل الأرقام سالبة، لأن كل كثافة هنا أصغر من 1، ولوغاريتم الرقم الأصغر من 1 سالب. والأكبر هو الأقرب إلى الصفر: ${fx(A1.llmax, 2)}.`],
    shape: sh("len(loglik) → 301"), pic: () => arrPic([A1.loglik[0], A1.loglik[1], "…", A1.loglik[A1.ibest], "…", A1.loglik[300]].map(v => typeof v === "number" ? v.toFixed(2) : v), "loglik", `the largest is at index ${A1.ibest}`)},
   {n: "best", t: `float64 · ${fx(A1.best, 2)}`, line: 5, title: T("التخمين الأفضل", "best guess"),
    code: `<span class="v">best</span> = guesses[<span class="kA">np.argmax(loglik)</span>]`,
@@ -1256,7 +1257,7 @@ const VARS = {
    shape: sh(`G.shape → (${A2.shape.join(", ")})`), pic: () => `<div class="frame"><table class="dtab"><thead><tr><th class="ix">row</th><th class="cA">[:, 0] flipper</th><th class="cB">[:, 1] mass</th></tr></thead><tbody>${A2.G3.map((r, i) => `<tr><th class="ix">${i}</th><td>${r[0].toFixed(1)}</td><td>${r[1].toFixed(1)}</td></tr>`).join("")}<tr class="gap"><th>⋮</th><td>⋮</td><td>⋮</td></tr></tbody></table></div>`},
   {n: "mu", t: "array · shape (2,)", line: 2, title: T("متجه المتوسطات", "mean vector"),
    code: `<span class="v">mu</span>, S = G.mean(<span class="kA">axis=0</span>), np.cov(G.T, bias=True)`,
-   lines: [`<span class="kAc">${C("axis=0")}</span>: متوسط لكل عمود.`, `مركز السحابة: زعنفة ${fx(A2.mu[0], 1)} مم، وكتلة ${fx(A2.mu[1], 1)} غ.`],
+   lines: [`متوسط كل عمود <span class="kAc">${C("axis=0")}</span>.`, `مركز السحابة: زعنفة ${fx(A2.mu[0], 1)} مم، وكتلة ${fx(A2.mu[1], 1)} غ.`],
    shape: sh("mu.shape → (2,)"), pic: () => arrPic([fx(A2.mu[0], 1), fx(A2.mu[1], 1)], "mu")},
   {n: "S", t: "array · shape (2, 2)", line: 2, title: T("مصفوفة التغاير", "covariance matrix"),
    code: `mu, <span class="v">S</span> = G.mean(axis=0), np.cov(<span class="kA">G.T</span>, <span class="kB">bias=True</span>)`,
@@ -1386,9 +1387,9 @@ function draw01() {
  const X = [[1, 2], [2, 4], [3, 3]], R = D.c01;
  const hl = (i, j) => ax01 === "0" ? (j === 0 ? "pv" : "hl") : ax01 === "1" ? (i === 1 ? "win" : "") : "pv";
  let res, shape, note;
- if (ax01 === "0") { res = R.m0.map(v => fx(v, 1)); shape = "(3, 2) → (2,)"; note = `${C("axis=0")} ينزل في كل ${T("عمود", "column")}: (1 + 2 + 3) / 3 = 2، و(2 + 4 + 3) / 3 = 3. رقم لكل ${T("ميزة", "feature")}: هذا مركز السحابة.`; }
- else if (ax01 === "1") { res = R.m1.map(v => fx(v, 1)); shape = "(3, 2) → (3,)"; note = `${C("axis=1")} يمشي في كل ${T("صف", "row")}: متوسط ميزتي النقطة الواحدة. الصف الثاني (2 + 4) / 2 = 3. هذا يخلط ميزتين مختلفتين، فلا معنى له هنا.`; }
- else { res = [fx(R.mall, 2)]; shape = "(3, 2) → one number"; note = `بلا ${C("axis")}: متوسط الأرقام الستة معًا. رقم واحد، لا مركز.`; }
+ if (ax01 === "0") { res = R.m0.map(v => fx(v, 1)); shape = "(3, 2) → (2,)"; note = `${C("axis=0")} يحسب متوسط كل ${T("عمود", "column")}، أي كل ${T("ميزة", "feature")}: (1 + 2 + 3) / 3 = 2، و(2 + 4 + 3) / 3 = 3. هذان الرقمان هما مركز السحابة.`; }
+ else if (ax01 === "1") { res = R.m1.map(v => fx(v, 1)); shape = "(3, 2) → (3,)"; note = `${C("axis=1")} يحسب متوسط كل ${T("صف", "row")}، أي متوسط ميزتي النقطة الواحدة. مثلًا الصف الثاني (2 + 4) / 2 = 3. هذا يخلط ميزتين مختلفتين، فلا يفيدنا هنا.`; }
+ else { res = [fx(R.mall, 2)]; shape = "(3, 2) → one number"; note = `بلا ${C("axis")} نحصل على متوسط الأرقام الستة كلها: رقم واحد، لا مركز.`; }
  $("#c01-pic").innerHTML = `<div class="mm"><div class="mmg" style="grid-template-columns:repeat(2,auto)">${X.map((r, i) => r.map((v, j) => `<span class="c ${hl(i, j)}">${v}</span>`).join("")).join("")}</div><span class="op">→</span><div class="mmg" style="grid-template-columns:repeat(${res.length},auto)">${res.map(v => `<span class="c win">${v}</span>`).join("")}</div></div>`;
  $("#c01-out").textContent = `X.mean(${ax01 === "n" ? "" : "axis=" + ax01}) → [${res.join(", ")}]     shape ${shape}`;
  $("#c01-note").innerHTML = note;
@@ -1436,7 +1437,7 @@ function draw12() {
  if (t12 === "G") {
   $("#c12-mat").innerHTML = `<div class="frame pic"><span class="cap">np.cov(G, …)</span><span style="font-size:20px;font-weight:700;color:var(--bad)">shape (${A2.covGshape.join(", ")})</span><span class="cap">covariance of every pair of penguins</span></div>`;
   $("#c12-out").textContent = `np.cov(G${b12 ? ", bias=True" : ""}).shape → (${A2.covGshape.join(", ")})     no error message`;
-  $("#c12-note").innerHTML = `بلا ${C(".T")} ترى ${C("np.cov")} كل بطريق ${T("ميزةً", "feature")}، فتحسب تغاير كل بطريقين: ${A2.covGshape[0]} × ${A2.covGshape[1]}. الكود يعمل، والأرقام بلا معنى.`;
+  $("#c12-note").innerHTML = `بلا ${C(".T")} تظن ${C("np.cov")} أن كل بطريق ${T("ميزة", "feature")}، فتحسب تغاير كل بطريقين: ${A2.covGshape[0]} × ${A2.covGshape[1]}. الكود يعمل، لكن الأرقام بلا معنى.`;
  } else {
   $("#c12-mat").innerHTML = `<div class="frame pic"><span class="cap">S = np.cov(G.T${b12 ? ", bias=True" : ""})</span><div class="mmg" style="grid-template-columns:repeat(2,auto);direction:ltr">${S.map((r, i) => r.map((v, j) => `<span class="c ${i === j ? "pv" : "hl"}">${fm(v)}</span>`).join("")).join("")}</div><span class="cap">ρ = ${fx(rho, 3)}</span></div>`;
   $("#c12-out").textContent = `variances: ${fm(S[0][0])} mm², ${fm(S[1][1])} ${u12}²\ncovariance: ${fm(S[0][1])} mm·${u12}\ncorrelation: ${fx(rho, 3)}`;
@@ -1505,32 +1506,32 @@ function draw14() {
  $("#c14-out").textContent = `${m14}: ${A4.acc[m14]} of ${A4.ntest} correct\nred rings: the ${A4.ntest - A4.acc[m14]} wrong test penguins\nLDA ${A4.acc.LDA} · QDA ${A4.acc.QDA} · naive Bayes ${A4.acc["naive Bayes"]}`;
  $("#c14-note").innerHTML = {LDA: `شكل واحد مشترك للأنواع الثلاثة، فكل حد بين نوعين خط مستقيم.`,
   QDA: `لكل نوع شكله، فالحدود تنحني قليلًا. أصاب بطريقين أكثر من LDA، وهذا فرق صغير.`,
-  "naive Bayes": `بلا ميل: كل ميزة وحدها. الحدود منحنية أيضًا، لكنها لا تتبع ميل السحب، فيخطئ أكثر على هاتين الميزتين المترابطتين.`}[m14];
+  "naive Bayes": `لا ينظر إلى الميل، بل إلى كل ميزة وحدها. حدوده منحنية أيضًا، لكنها لا تتبع ميل السحب، فيخطئ أكثر على هاتين الميزتين المترابطتين.`}[m14];
 }
 
 /* ---------- answers of "try in the notebook" and numbers in traps ---------- */
 (() => {
  const put = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
  const R = D.c01;
- put("tr01a", `<code>(3, 2)</code>: ${R.shape[0]} ${T("صفوف", "rows")} (نقاط)، و${R.shape[1]} ${T("أعمدة", "columns")} (ميزات). الرقم الأول دائمًا عدد الصفوف.`);
- put("tr01b", `${fx(R.mall, 1)}: متوسط الأرقام الستة معًا. يخلط الميزة الأولى بالثانية، فلا يصف مركز السحابة.`);
- put("tr01c", `(1 + 2 + 3 + 6) / 4 = 3، و(2 + 4 + 3 + 7) / 4 = 4: <code>[3. 4.]</code>. نقطة بعيدة واحدة تسحب المركز نحوها.`);
- put("tr11a", `${fx(A1.best16, 1)}. الشبكة صارت بخطوة 1 مم، وأقرب نقطة فيها إلى ${fx(A1.mean, 2)} هي ${fx(A1.best16, 0)}. البحث لا يجد أفضل من أفضل نقطة في شبكته.`);
- put("tr11b", `لا: ما زال ${fx(A1.best, 2)}. σ ثابت لكل التخمينات، فيغيّر ارتفاع المنحنى كله ولا يغيّر مكان القمة.`);
- put("tr11c", `<code>${A1.ibest}</code> و<code>${fx(A1.llmax, 2)}</code>. الأول <b>مكان</b> الأكبر في القائمة، والثاني <b>قيمته</b>. نحتاج المكان لنقرأ التخمين.`);
- put("tr11d", `${A1.prod5.toExponential(2)} مع 5، و${A1.prod50.toExponential(2)} مع 50. كل بطريق يضرب في رقم أصغر من 0.07، فيصغر الناتج بسرعة. مع 1000 بطريق يصير 0.0.`);
- put("tr12a", `القسمة على ${A2.shape[0] - 1} بدل ${A2.shape[0]}: تباين الزعنفة ${fx(A2.S1[0][0], 2)} بدل ${fx(A2.S[0][0], 2)}، والتغاير ${fx(A2.S1[0][1], 1)} بدل ${fx(A2.S[0][1], 1)}. أما ρ فلا يتغير (${fx(A2.rho, 3)})، لأن العامل نفسه فوق وتحت.`);
- put("tr12b", `<code>(${A2.covGshape.join(", ")})</code>، بلا رسالة خطأ. تغاير كل بطريقين، لا كل ميزتين.`);
- put("tr12c", `التغاير ${fx(A2.Sk[0][1], 3)} بدل ${fx(A2.S[0][1], 1)}: أصغر 1000 مرة. وتباين الكتلة أصغر مليون مرة. ρ بقي ${fx(A2.rhok, 3)}: الارتباط لا وحدات له.`);
- put("tr12d", `مصفوفة 2×2: 1 على القطر، و${fx(A2.corrcoef, 3)} خارجه. هذا ρ نفسه، و${C("np.corrcoef")} يحسبه مباشرة.`);
- put("tr13a", `كلاهما ${fx(A3.p5, 1)}. مع احتمالين متساويين ln(0.5/0.5) = ln 1 = 0، فلا إزاحة، ولا يهم σ.`);
- put("tr13b", `${fx(A3.p9, 3)}: إلى اليسار، بعيدًا عن 5.5. القاروص صار شائعًا جدًا، فنقول «قاروص» في جزء أكبر من المحور.`);
- put("tr13c", `${fx(A3.search_coarse, 1)}. الخطوة صارت 0.1، فلا يرى البحث ما بين 5.3 و5.4. الصيغة لا تحتاج شبكة.`);
- put("tr13d", `يطبع ${fx(A3.swap, 3)} بلا شكوى، لكنه خطأ: الصيغة تفترض m1 > m2. مع m1 = 4 صار المقام سالبًا، فانقلبت الإزاحة.`);
- put("tr14a", `LDA ${A4.acc4.LDA}، QDA ${A4.acc4.QDA}، naive Bayes ${A4.acc4["naive Bayes"]} من ${A4.ntest}. الثلاثة جيدة، والفرق بطريق أو بطريقان.`);
- put("tr14b", `لا: LDA ${A4.acc_rs1.LDA}، QDA ${A4.acc_rs1.QDA}، naive Bayes ${A4.acc_rs1["naive Bayes"]}. الترتيب بين LDA وQDA تغيّر مع التقسيم. فرق بطريقين ليس دليلًا قويًا.`);
- put("tr14c", `Adelie ${A4.nostrat_test_counts.Adelie}، Chinstrap ${A4.nostrat_test_counts.Chinstrap}، Gentoo ${A4.nostrat_test_counts.Gentoo}، بدل ${A4.test_counts.Adelie} و${A4.test_counts.Chinstrap} و${A4.test_counts.Gentoo}. بلا ${C("stratify")} تتغير النسب بالصدفة، وChinstrap قليل أصلًا.`);
- put("tr14d", `${C("classes_")}: ${A4.classes.join("، ")}. و${C("means_")}: متجه متوسطات لكل نوع من بيانات التدريب، مثل Adelie (${A4.means.Adelie.join(", ")}). هذه الأرجحية العظمى من §5.2.`);
+ put("tr01a", `<code>(3, 2)</code> معناها ${R.shape[0]} ${T("صفوف", "rows")}، أي ثلاث نقاط، و${R.shape[1]} ${T("عمودان", "columns")}، أي ميزتان. الرقم الأول دائمًا هو عدد الصفوف.`);
+ put("tr01b", `يعطي ${fx(R.mall, 1)}، وهو متوسط الأرقام الستة معًا. خلطنا الميزة الأولى بالثانية، فهذا الرقم لا يدلّنا على مكان المركز.`);
+ put("tr01c", `العمود الأول يصير (1 + 2 + 3 + 6) / 4 = 3، والثاني (2 + 4 + 3 + 7) / 4 = 4، فالمركز <code>[3. 4.]</code>. نقطة واحدة بعيدة تسحب المركز نحوها.`);
+ put("tr11a", `${fx(A1.best16, 1)}. صارت الخطوة بين التخمينات 1 مم، وأقرب تخمين إلى المتوسط ${fx(A1.mean, 2)} هو ${fx(A1.best16, 0)}. البحث لا يجد أفضل من أفضل تخمين جرّبه.`);
+ put("tr11b", `لا، ما زال ${fx(A1.best, 2)}. الانتشار ثابت في كل التخمينات، فيغيّر ارتفاع المنحنى كله، ولا يغيّر مكان قمته.`);
+ put("tr11c", `<code>${A1.ibest}</code> و<code>${fx(A1.llmax, 2)}</code>. الأول <b>مكان</b> أكبر رقم في القائمة، والثاني <b>قيمته</b>. نحتاج المكان لنعرف أي تخمين هو.`);
+ put("tr11d", `${A1.prod5.toExponential(2)} مع 5 بطاريق، و${A1.prod50.toExponential(2)} مع 50. كل بطريق يضرب الناتج في رقم أصغر من 0.07، فيصغر الناتج بسرعة. ومع 1000 بطريق يصير 0.0.`);
+ put("tr12a", `القسمة على ${A2.shape[0] - 1} بدل ${A2.shape[0]}: تباين الزعنفة ${fx(A2.S1[0][0], 2)} بدل ${fx(A2.S[0][0], 2)}، والتغاير ${fx(A2.S1[0][1], 1)} بدل ${fx(A2.S[0][1], 1)}. أما الارتباط فلا يتغير (${fx(A2.rho, 3)})، لأن البسط والمقام يتغيران بالنسبة نفسها.`);
+ put("tr12b", `<code>(${A2.covGshape.join(", ")})</code>، دون رسالة خطأ. حسبت تغاير كل بطريقين، لا تغاير الميزتين.`);
+ put("tr12c", `التغاير ${fx(A2.Sk[0][1], 3)} بدل ${fx(A2.S[0][1], 1)}: أصغر 1000 مرة. وتباين الكتلة أصغر مليون مرة. أما الارتباط فبقي ${fx(A2.rhok, 3)}، لأنه رقم بلا وحدات.`);
+ put("tr12d", `مصفوفة 2×2: على القطر 1، وخارجه ${fx(A2.corrcoef, 3)}. هذا هو الارتباط نفسه، و${C("np.corrcoef")} يحسبه مباشرة.`);
+ put("tr13a", `كلاهما ${fx(A3.p5, 1)}. حين يتساوى الاحتمالان القبليان يكون ln(0.5/0.5) = ln 1 = 0، فلا تتحرك العتبة عن المنتصف، مهما كان الانتشار.`);
+ put("tr13b", `${fx(A3.p9, 3)}: تحركت إلى اليسار، بعيدًا عن 5.5. صار القاروص شائعًا جدًا، فنقول «قاروص» في جزء أكبر من المحور.`);
+ put("tr13c", `${fx(A3.search_coarse, 1)}. صارت الخطوة 0.1، فلا يرى البحث ما بين 5.3 و5.4. أما الصيغة فلا تحتاج شبكة أصلًا.`);
+ put("tr13d", `يطبع ${fx(A3.swap, 3)} دون شكوى، لكنه خطأ: الصيغة تفترض أن m1 أكبر من m2. مع m1 = 4 صار المقام سالبًا، فتحركت العتبة في الاتجاه الخطأ.`);
+ put("tr14a", `LDA ${A4.acc4.LDA}، QDA ${A4.acc4.QDA}، naive Bayes ${A4.acc4["naive Bayes"]} من ${A4.ntest}. الثلاثة جيدة، والفرق بينها بطريق أو بطريقان.`);
+ put("tr14b", `لا: LDA ${A4.acc_rs1.LDA}، QDA ${A4.acc_rs1.QDA}، naive Bayes ${A4.acc_rs1["naive Bayes"]}. تغيّر الترتيب بين LDA وQDA حين تغيّر التقسيم، ففرق بطريقين ليس دليلًا قويًا.`);
+ put("tr14c", `Adelie ${A4.nostrat_test_counts.Adelie}، Chinstrap ${A4.nostrat_test_counts.Chinstrap}، Gentoo ${A4.nostrat_test_counts.Gentoo}، بدل ${A4.test_counts.Adelie} و${A4.test_counts.Chinstrap} و${A4.test_counts.Gentoo}. بلا ${C("stratify")} تتغير النسب بالصدفة، وChinstrap قليل من الأصل.`);
+ put("tr14d", `${C("classes_")}: ${A4.classes.join("، ")}. و${C("means_")}: مركز سحابة كل نوع، محسوبًا من بيانات التدريب، مثل Adelie (${A4.means.Adelie.join(", ")}). هذا ما تعلّمه النموذج عن موقع كل نوع.`);
  put("trcovs", `<span dir="ltr">(${A2.covGshape.join(", ")})</span>`);
  put("trbias", `${fx(A2.S[0][0], 2)} بالقسمة على n، و${fx(A2.S1[0][0], 2)} على n−1`);
  put("trstd", `${fx(A1.sd, 3)} و${fx(A1.sd1, 3)} لزعانف Gentoo`);

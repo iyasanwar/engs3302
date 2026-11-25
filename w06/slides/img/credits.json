@@ -1,0 +1,80 @@
+{
+ "seabass": {
+  "file": "Dicentrarchus labrax (Belgium).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "salmon": {
+  "file": "Salmo salar.jpg",
+  "author": "Timothy Knepp, U.S. Fish and Wildlife Service",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "adelie": {
+  "file": "Hope Bay-2016-Trinity Peninsula–Adélie penguin (Pygoscelis adeliae) 02.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "chinstrap": {
+  "file": "South Shetland-2016-Deception Island–Chinstrap penguin (Pygoscelis antarctica) 04.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "gentoo": {
+  "file": "Brown Bluff-2016-Tabarin Peninsula–Gentoo penguin (Pygoscelis papua) 02.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover61": {
+  "file": "Wooden ballot box - Smithsonian.jpg",
+  "author": "National Museum of American History",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "cover62": {
+  "file": "Hand tally and knitting row counter 007.jpg",
+  "author": "Storye book",
+  "license": "CC BY 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover63": {
+  "file": "(Bemberg Foundation) - 18th Century Venetian 'Mirror' Gilded wood and glass.jpg",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover64": {
+  "file": "Pumpkin-Pie-Whole-Slice.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover65": {
+  "file": "Smoke detector (1).JPG",
+  "author": "Georg Pik",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "cover66": {
+  "file": "Kochi chinese fishing-net-20080215-01a.jpg",
+  "author": "Hans A. Rosbach",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover67": {
+  "file": "Thermostaat1.jpg",
+  "author": "M.Minderhoud at Dutch Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover68": {
+  "file": "Athletics track start line numbers 1, 2, 3.jpg",
+  "author": "Santeri Viinamäki",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ }
+}

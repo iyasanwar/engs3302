@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move the Threshold</title><style>@font-face{font-family:"Literata";src:url("fonts/Literata-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Fira Sans";src:url("fonts/FiraSans-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Fira Sans";src:url("fonts/FiraSans-600.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Fira Sans";src:url("fonts/FiraSans-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-700.woff2") format("woff2");font-weight:700}
+:root{color-scheme:light;--bg:#fff;--panel:#f5f7fa;--ink:#14233b;--muted:#566173;--line:#dde3ea;--bass:#1d5c8c;--bass-soft:#e6eef6;--salmon:#e4734f;--salmon-ink:#b4472a;--salmon-soft:#fbe9e3;--good:#28724f;
+  --f-ui:"Fira Sans",Carlito,sans-serif;--f-body:Literata,Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f-ui);overflow:hidden}
+#fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;flex:none;transform-origin:center center;position:relative}
+h1{position:absolute;left:40px;top:26px;margin:0;font-family:var(--f-body);font-size:44px}
+.sub{position:absolute;left:40px;top:92px;margin:0;font-size:24px;color:var(--muted)}
+.panel{position:absolute;background:var(--panel);border-radius:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:26px;gap:12px}
+.row b{font-weight:700;font-size:34px;font-feature-settings:"tnum" 1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;--c:var(--ink);--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)} input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--c)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 2px 6px rgba(20,35,59,.2)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+input:focus-visible{outline:3px solid var(--bass);outline-offset:2px}
+.ctl{position:absolute;display:grid;grid-template-columns:auto 1fr 110px;gap:18px;align-items:center;font-size:28px}
+output{font-weight:700;font-size:32px;text-align:right;font-feature-settings:"tnum" 1}
+.src{position:absolute;left:40px;bottom:14px;margin:0;font-size:16px;color:var(--muted)}
+#home{position:absolute;right:30px;top:30px;font-size:20px}
+
+#curves{position:absolute;left:40px;top:140px;width:820px;height:420px}
+#roc{position:absolute;left:900px;top:130px;width:420px;height:420px}
+#vals{position:absolute;left:1330px;top:150px;width:240px;font-size:22px;line-height:1.5}
+#vals b{font-size:32px;font-feature-settings:"tnum" 1}
+.ctl{left:40px;top:600px;width:820px}
+#mis{position:absolute;left:40px;top:670px;font-size:28px}
+</style></head><body><div id="fit"><div id="stage">
+<h1>Move the threshold</h1><p class="sub">Decide sea bass when x &gt; t. Sea bass N(7, 1), salmon N(4, 1), as in Week 4.</p>
+<svg id="curves" viewBox="0 0 820 420" aria-label="The two curves and the threshold; shaded: sea bass caught and salmon called sea bass"></svg>
+<svg id="roc" viewBox="0 0 420 420" aria-label="The ROC curve with the point of the current threshold"></svg>
+<div id="vals"><div>sea bass caught<br><b id="tpr">0</b></div><div style="margin-top:12px">salmon called sea bass<br><b id="fpr">0</b></div></div>
+<label class="ctl" for="t"><span>threshold t</span><input id="t" type="range" min="2" max="9" step="0.05" value="5.35"><output id="to">5.35</output></label>
+<p id="mis">Mistakes in 1000 fish (600 sea bass, 400 salmon): <b id="m">0</b></p>
+<p class="src">Model: Notes §6.6 and Week 4, Worked example 4.4. AUC of this curve: 0.983.</p>
+<a id="home" href="index.html" hidden>Week 6</a>
+</div></div>
+<script>
+function erf(x){const t=1/(1+0.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y;}
+const cdf=(x,m)=>0.5*(1+erf((x-m)/Math.SQRT2)), sf=(x,m)=>1-cdf(x,m), pdf=(x,m)=>Math.exp(-((x-m)**2)/2)/Math.sqrt(2*Math.PI);
+window.__model={tpr:t=>sf(t,7),fpr:t=>sf(t,4),mistakes:t=>600*cdf(t,7)+400*sf(t,4)};
+const X=x=>40+(x-1)/9*760,Y=y=>380-y/0.45*340;
+function path(m,a,b,close){let d="";for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;d+=(i?" L":"M")+X(x).toFixed(1)+","+Y(pdf(x,m)).toFixed(1);}return close?d+" L"+X(b)+","+Y(0)+" L"+X(a)+","+Y(0)+" Z":d;}
+const RX=v=>50+v*340,RY=v=>370-v*340;let rocd="";for(let i=0;i<=300;i++){const t=-3+i*16/300;rocd+=(i?" L":"M")+RX(sf(t,4)).toFixed(1)+","+RY(sf(t,7)).toFixed(1);}
+function draw(){const t=+document.getElementById("t").value,tp=sf(t,7),fp=sf(t,4);
+ let ticks="";for(let v=1;v<=10;v++)ticks+='<text x="'+X(v)+'" y="410" text-anchor="middle" font-size="20" fill="#566173">'+v+'</text>';
+ document.getElementById("curves").innerHTML='<line x1="40" y1="380" x2="800" y2="380" stroke="#a3adb8"/>'+ticks+
+  '<path d="'+path(7,t,10,1)+'" fill="#1d5c8c" opacity=".28"/><path d="'+path(4,t,10,1)+'" fill="#e4734f" opacity=".45"/>'+
+  '<path d="'+path(7,1,10)+'" fill="none" stroke="#1d5c8c" stroke-width="4"/><path d="'+path(4,1,10)+'" fill="none" stroke="#e4734f" stroke-width="4"/>'+
+  '<line x1="'+X(t)+'" y1="20" x2="'+X(t)+'" y2="380" stroke="#14233b" stroke-width="3"/><text x="'+(X(t)+8)+'" y="34" font-size="22" font-weight="700" fill="#14233b">t</text>';
+ document.getElementById("roc").innerHTML='<rect x="50" y="30" width="340" height="340" fill="#f5f7fa"/><line x1="50" y1="370" x2="390" y2="30" stroke="#b9c1cc" stroke-dasharray="6 6"/>'+
+  '<path d="'+rocd+'" fill="none" stroke="#1d5c8c" stroke-width="4"/><circle cx="'+RX(fp)+'" cy="'+RY(tp)+'" r="11" fill="#e4734f" stroke="#fff" stroke-width="3"/>'+
+  '<text x="220" y="405" text-anchor="middle" font-size="18" fill="#566173">false positive rate</text><text x="16" y="200" font-size="18" fill="#566173" transform="rotate(-90 16 200)" text-anchor="middle">true positive rate</text>';
+ document.getElementById("tpr").textContent=tp.toFixed(3);document.getElementById("fpr").textContent=fp.toFixed(3);
+ document.getElementById("to").textContent=t.toFixed(2);document.getElementById("m").textContent=(600*cdf(t,7)+400*sf(t,4)).toFixed(0);
+ document.getElementById("t").style.setProperty("--p",((t-2)/7*100)+"%");}
+window.__render=draw;document.getElementById("t").addEventListener("input",draw);draw();
+</script><script>function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById("stage").style.transform="scale("+s+")";}addEventListener("resize",fit);fit();</script><script>
+if(window.parent!==window){addEventListener("keydown",e=>{const t=e.target,onRange=t&&t.type==="range";
+ const go=m=>{e.preventDefault();window.parent.postMessage(JSON.stringify({method:m}),"*");};
+ const deck=["KeyW","KeyP","KeyR","KeyD","KeyC","KeyQ","BracketRight","BracketLeft","KeyH","KeyF","Slash"].includes(e.code)||"wpdcrqWPDCRQ][hHfF?؟صحقيؤاض".includes(e.key)&&e.key.length===1;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==="Escape"||deck){e.preventDefault();if(t&&t.blur)t.blur();window.parent.postMessage({engsKey:{key:e.key,code:e.code,shiftKey:e.shiftKey}},"*");}
+ else if(e.key==="PageDown"||e.key==="n"||(!onRange&&(e.key==="ArrowRight"||e.key===" ")))go("next");
+ else if(e.key==="PageUp"||(!onRange&&e.key==="ArrowLeft"))go("prev");});}
+else document.getElementById("home").hidden=false;
+/* presenter mode (present.js): the sliders are reported to the deck and can be set from it, so the recording window follows */
+if(window.parent!==window){["t"].forEach(id=>document.getElementById(id).addEventListener("input",e=>window.parent.postMessage({engsLive:{id,value:e.target.value}},"*")));
+ addEventListener("message",e=>{const m=e.data;if(e.source!==window.parent||!m||!m.engsLiveSet)return;const el=document.getElementById(m.engsLiveSet.id);
+  if(el&&el.type==="range"){el.value=m.engsLiveSet.value;if(window.__render)window.__render();}});
+ window.parent.postMessage({engsLive:{ready:1}},"*");
+ const ptr=(e,c)=>window.parent.postMessage({engsPtr:{x:e.clientX,y:e.clientY,click:c?1:0}},"*");
+ addEventListener("pointermove",e=>ptr(e,0),true);addEventListener("pointerdown",e=>ptr(e,1),true);
+ document.documentElement.addEventListener("mouseleave",()=>window.parent.postMessage({engsPtr:{on:false}},"*"));}
+</script>
+</body></html>

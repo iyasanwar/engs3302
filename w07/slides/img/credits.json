@@ -1,0 +1,74 @@
+{
+ "seabass": {
+  "file": "Dicentrarchus labrax (Belgium).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "salmon": {
+  "file": "Salmo salar.jpg",
+  "author": "Timothy Knepp, U.S. Fish and Wildlife Service",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "adelie": {
+  "file": "Hope Bay-2016-Trinity Peninsula–Adélie penguin (Pygoscelis adeliae) 02.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "chinstrap": {
+  "file": "South Shetland-2016-Deception Island–Chinstrap penguin (Pygoscelis antarctica) 04.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "gentoo": {
+  "file": "Brown Bluff-2016-Tabarin Peninsula–Gentoo penguin (Pygoscelis papua) 02.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover71": {
+  "file": "Tool-level.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "source": "Wikimedia Commons"
+ },
+ "cover72": {
+  "file": "Pencil Eraser 2.jpg",
+  "author": "Abequinn14",
+  "license": "CC0",
+  "source": "Wikimedia Commons"
+ },
+ "cover73": {
+  "file": "Newtons Cradle.jpg",
+  "author": "The Dean of Physics",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover74": {
+  "file": "Road with hairpin turns.jpg",
+  "author": "Horia Varlan",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover75": {
+  "file": "Electric residential lighting dimmer switch.JPG",
+  "author": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover76": {
+  "file": "WA archery target with arrows.jpg",
+  "author": "Julo (uploader)",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons"
+ },
+ "cover78": {
+  "file": "Toolbox (49985663631).jpg",
+  "author": "Jim Griffin",
+  "license": "CC0",
+  "source": "Wikimedia Commons"
+ }
+}
